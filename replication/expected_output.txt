@@ -1,0 +1,18 @@
+== Declaration game, rounding, examples, blocks ==
+PASS frozen conditional law orientation 0: 5 positive histories; E ternary=19/32
+PASS frozen conditional law orientation 1: 3 positive histories; E ternary=1/2
+PASS null-row rounding: exact total variation 1/19
+PASS three-valued USC-minorant arithmetic; limiting upper bound 1/4 vs actual 1/2
+These finite exact regressions do not certify infinite determinacy; manuscript provides analytic proof.
+PASS  Continuous rounding, full-support mixture and behavioral ratios on 169 input pairs.
+PASS  History-dependent release. Mixed value = 1/2. Deterministic record regret = 1.
+PASS  Every finite prefix benchmark = 0. Actual unilateral gain = 1/2.
+PASS  Signed scores and two polar pieces. Strict test gap = 1/30
+PASS  Delayed posterior identity on 256 labelled atoms. Removed mass = 3/20
+PASS  Likelihood, covariance and stopping estimates on 256 adaptive paths.
+PASS  Rolling games. Recursive value = 1/3 and frequency-test value = 1/2
+
+== Binary encoding ==
+PASS  Binary correction on 64 word profiles. Coded regret = 661/3456 and original corrected regret = 11/288
+
+All five programs passed. These are finite checks, not formal proof of the infinite-game theorems.

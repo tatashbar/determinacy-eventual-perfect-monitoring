@@ -1,0 +1,990 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks,hypertexnames=false,hyperfootnotes=false,pdfauthor={Tohid Atashbar}]{hyperref}
+\newcommand{\maintitle}{Infinite Games with Eventual Perfect Monitoring Have a Value for Every Bounded Borel Payoff}
+\newcommand{\mainsubtitle}{Two Independent Proofs and Results for Several Players}
+\hypersetup{pdftitle={\maintitle. \mainsubtitle}}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\prog}[1]{\expandafter\nolinkurl\expandafter{\detokenize{#1}}}  % program paths
+\makeatletter   % title footnote marks: *, dagger, double dagger
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+% plain heading of a part: bold, body size, kept with what follows
+\newcommand{\partheading}[1]{\par\addpenalty{-300}\vspace{3.5ex}\noindent\textbf{#1}\par\nobreak\vspace{1.5ex}\@afterheading}
+\makeatother
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\C}{\mathcal C}
+\newcommand{\G}{\mathcal G}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Splan}{\mathcal S}
+\allowdisplaybreaks[2]
+\title{\vspace{-3em}\maintitle\\[0.6ex] \large \mainsubtitle}
+\author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the
+author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version 1.0, 25 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check}\\ {\normalsize\url{https://github.com/tatashbar/determinacy-eventual-perfect-monitoring}.}}
+
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We study infinite games with finite action sets and perfect recall in which the players observe earlier moves only in part, through deterministic partitions, but each player's information eventually distinguishes any two different plays (eventual perfect monitoring). Shmaya (2011) proved that such a two-player zero-sum game has a value when the payoff is the indicator of a Borel set, and asked (Section~6, second question) whether the same holds for general payoffs. We prove that it does, for every bounded Borel payoff, and give two independent proofs. The first proves a stronger statement for finitely many players: continuous maps from the opponents' behavioral strategies to a player's own strategies secure, up to any error, the infimum of the best-response payoff over all opponents' strategies with the same initial part. The second uses blocks of moves, signed scores, finite-dimensional separation and a martingale-transform estimate. For several players we prove inner and outer regularity of minmax probabilities of Borel events, which extends a theorem of Ashkenazi-Golan, Flesch, Predtetchinski and Solan (2025) from perfect monitoring. We also prove that approximate Nash equilibria exist when all payoffs but one are continuous, when two payoffs have a continuous sum and the others are continuous, for Borel tail payoffs when actions are released separately on a predetermined schedule, and under a condition on continuation probabilities for bounded action sets; and we reduce the general existence question to binary actions and payoffs with finitely many values. Under eventual perfect monitoring this question remains open for several players.
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 91A05, 91A06, 91A15, 91A20, 91A44, 03E60. \quad \textbf{JEL:} C72, C73. \quad \textbf{Keywords:} determinacy, infinite games, imperfect monitoring, eventual perfect monitoring, Borel payoff, zero-sum games, value, multiplayer games, minmax value, approximate equilibrium.
+
+\section{Introduction}\label{sec:intro}
+
+Finitely many players choose actions at dates $0,1,2,\ldots$, forever. Each choice is made from a finite set, and the infinite sequence of
+all choices, the play, determines the payoffs. When each player sees every earlier move, the game has
+perfect information. We study games in which a player who has to move may know only part of what happened before. Its knowledge is
+described by a partition of the possible histories: it learns in which cell of the partition the true history lies, and nothing more. Players
+have perfect recall, so they do not forget their own earlier moves or observations.
+
+The game satisfies eventual perfect monitoring if the lack of information is temporary in the following sense: for any two
+different plays, each player's information tells them apart from some date on. The simplest example is observation with a fixed
+delay, where a player sees each move of the opponent a given number of dates after it is made. The definition does not name any bound on
+the delay. At no finite date need a player know the full history, but in the limit each player knows the whole play.
+
+\paragraph{The question.}
+A two-player zero-sum game has a value if the amount that player~1 can guarantee, up to any $\varepsilon>0$, equals the amount to
+which player~2 can hold player~1. For infinite games this can fail, and theorems that establish it are called determinacy
+theorems. \citet{shmaya} proved in his Theorem~1.3 that infinite two-player games with finite actions, perfect recall and
+eventual perfect monitoring are determined when the payoff is the indicator of a Borel set of plays, so that player~1 either wins or
+loses. The second question in Section~6 of the same article is whether such games are determined for a ``general payoff function'', that is, for a bounded Borel
+payoff in place of the indicator. The displayed question names eventual perfect monitoring and a general payoff; perfect recall is part of the hypotheses of his Theorem~1.3 and is taken over into the question.
+\citet{arieli} state in their Remark~2.17 (in the author manuscript) that the case of general bounded Borel payoffs is unknown in their model with stochastic signals.
+Chapter~7 of the book of \citet{solan} treats this model, and its Section~7.5 states the question for bounded Borel payoffs as still open. This
+question is distinct from weakening the monitoring condition to eventual monitoring of the outcome, and from the existence of a uniform
+value for average payoffs in a stochastic game.
+
+\paragraph{What is shown for two players.}
+Theorem~\ref{main} answers the question in the affirmative for the deterministic information model in which it is asked: the game
+has a value for every bounded Borel payoff. We give two proofs, and neither depends on the other.
+
+The first proof goes through a stronger statement for finitely many players, Theorem~\ref{joint}. Fix a player, a number $N$ of initial dates and an error. There is a continuous map from the
+behavioral strategies of the opponents to behavioral strategies of the player, with full support at every information cell, such that the response to every tuple of opponents' strategies secures the following benchmark up to the
+error: the infimum of the player's best-response payoff over all opponents' strategies that agree with the given ones at the first $N$ dates. Moreover, one independent profile satisfies these
+guarantees for all players at once. For two players with opposed payoffs and $N=0$ this gives Theorem~\ref{main}.
+
+The second proof establishes Theorem~\ref{th:main}, which states the result again for two players who move in turn and for every fixed schedule of two players with finite action sets, with simultaneous moves allowed. Corollary~\ref{cor:delay} records the case of binary actions, a fixed observation delay and payoffs in $\{0,\frac12,1\}$.
+
+\paragraph{What is shown for several players.}
+The following results hold for finitely many players who randomize independently. Those on equilibrium concern special classes of games.
+\begin{enumerate}[label=(\alph*),nosep]
+\item If every best-response value is a continuous function of the opponents' full-support strategies, an approximate Nash equilibrium exists (Corollary~\ref{continuous}).
+\item An approximate equilibrium exists if all payoffs except one are continuous, and also if two payoffs have a continuous sum and all others are continuous (Corollary~\ref{sum}).
+\item The minmax probability of a Borel event against independent opponents is approximated from inside by compact events and from outside by open events, also when the opponents' strategies are fixed at finitely many initial dates (Theorem~\ref{event}). This extends Theorem~3.1 of \citet{reg} from perfect monitoring to eventual perfect monitoring, for finite action sets, and adds the initial restrictions. Corollary~\ref{cor:intersectmulti}, on intersections of events, does the same for their Theorem~4.1, for Borel sets.
+\item An approximate equilibrium exists for bounded Borel tail payoffs if the signals concern single actions and follow a schedule fixed in advance (Theorem~\ref{th:rollingtail}), and, under the same condition on the signals, for payoffs that depend on an initial record and the tail in the sense of Corollary~\ref{cor:osc}. For perfect monitoring the result on tail payoffs is due to \citet{pnas} and \citet{reg}.
+\item For general private signals, a uniform bound on certain continuation probabilities is sufficient for an approximate equilibrium if the number of sequences of action profiles on the dates concerned is bounded, as it is for action sets bounded uniformly over dates (Proposition~\ref{prop:reset}). An example shows that this last bound cannot be dropped.
+\item The general existence question is equivalent to its restriction to binary actions and payoffs with finitely many values (Proposition~\ref{prop:binary}). This is a reduction, not an answer.
+\end{enumerate}
+
+\paragraph{What is not shown.}
+Whether approximate Nash equilibria exist for several players and arbitrary bounded Borel payoffs under eventual perfect monitoring remains open; the case of two players with two unrelated discontinuous payoffs is included in this
+open question. For perfect monitoring, \citet{yin}, a preprint, states a general existence result, which we have not checked. The profile of Theorem~\ref{joint} need not be an approximate equilibrium, because its benchmarks can be smaller than the best-response payoffs. The theorems do not cover eventual monitoring of the
+outcome alone, general stochastic monitoring in which the players learn the play only asymptotically, or unbounded payoffs. Section~\ref{sec:scope} states the limits in detail.
+
+\paragraph{The idea of the first proof.}
+For each player we use an auxiliary sequential game with chance moves and public information. The opponents announce ahead of time finite tables that say how they will randomize at each of their
+information cells, and the player answers with actual moves while its observations are drawn from the distribution that the announced tables imply. A table is announced as late as possible, but early enough that the opponent who
+uses it can reconstruct it from its own information in the original game. The player has a nearly optimal pure strategy in the auxiliary game. That strategy turns every choice of tables into a pure response, and the response at
+each information cell depends on finitely many tables only. We then round arbitrary opponents' strategies to tables at random, with probabilities that depend continuously on the strategies, and mix the resulting responses with a small uniform
+component. The outcome is a continuous map into behavioral strategies with full support, although the payoff is not continuous. The maps of all players together have a fixed point, by Brouwer's theorem in finitely
+many coordinates and a compactness argument. For two players with opposed payoffs, the expected payoff at the fixed point is at least the upper value and at most the lower value, up to errors that can be made arbitrarily small.
+
+\paragraph{The idea of the second proof.}
+Time is cut into blocks such that at the end of each block both players know the block before it. In an auxiliary game with perfect information, one side proposes a bounded score for the pending block together with a list of tests
+for the next step, and the other side selects from the list; the first side wins if the long-run averages of the scores have a limit superior of at most the payoff of the play. This game is determined. A winning strategy of the first side is
+turned into a strategy of the maximizer in the original game, and a winning strategy of the second side into a strategy of the minimizer. The first step uses likelihood weights and martingale convergence. The second uses separation of convex sets in finite dimension and an estimate for
+martingale transforms whose constants do not depend on the lengths of the blocks. Since one of the two sides wins at every level strictly between the lower and the upper value, these values agree.
+
+\paragraph{Relation to earlier work.}
+\citet{shmaya} proves the result for Borel winning sets and asks the question for general payoffs. The first proof builds on his method. He uses an auxiliary stochastic game with perfect information in which both players declare
+mixtures from finite grids and Chance draws the actions, and a compact approximation of the winning set. The finite grids follow his Corollary~4.3, the coupling estimate follows his Lemma~4.2, and the uniform revelation of prefixes is a direct
+consequence of his Lemma~4.1. In our auxiliary games only the opponents of one player declare, that player moves, and Chance announces its information cell. \citet{shmaya} also notes at the end of his Section~6, with reference to
+\citet[Remark~(c)]{martin1998}, that upper semicontinuous functions do not suffice to approximate arbitrary payoff functions.
+
+\citet{arieli} extend
+determinacy with winning sets to stochastic eventual perfect monitoring under a stronger distinguishability condition, and state in their Remark~2.17 (in the author manuscript)
+that it is unknown whether their result holds for general bounded Borel payoffs. \citet{solan} presents the model and Shmaya's theorem and states the question for bounded Borel payoffs as open. None of these works
+states Theorem~\ref{main}, which
+concerns arbitrary bounded Borel payoffs under deterministic eventual perfect monitoring. \citet{gimbert} prove that a repeated game with symmetric signals has a value for every
+Borel evaluation; there both players have the same information, which is not assumed here.
+
+The determinacy of Borel games
+with perfect information \citep{martin1975} and of Blackwell games \citep{martin1998} are classical results. Both proofs use the first: the first proof through
+Lemma~\ref{pure}, and the second in the form for arbitrary sets of moves given by \citet{martin}. Lemma~\ref{pure} is close to known results. For Borel winning sets, determinacy with pure $\varepsilon$-optimal strategies in turn-based stochastic games is stated by \citet[Theorem~2.4]{ummels}, who credit \citet{martin1998} and \citet{maitra}. For bounded Borel payoffs the existence of the value is due to \citet{maitra}.
+
+For Blackwell games with finitely many players and perfect monitoring, \citet{reg} prove that the minmax value of a Borel winning set is approximated by closed subsets and open supersets (Theorem~3.1; they credit the two-player case to \citet{martin1998} and \citet{maitra}), that winning sets with large minmax values intersect (Theorem~4.1), and that approximate equilibria exist for tail-measurable payoffs (Theorem~4.3 and Corollary~6.8). For tail-measurable payoffs and finite action sets the existence of approximate equilibria is due to \citet{pnas}; \citet{fleschsolan} give four proofs for finitely many players. Part~III carries these results over to eventual perfect monitoring, for tail payoffs with predetermined delayed releases. The outline of the proof for tail payoffs is theirs.
+
+\citet{chatterjee}, a preprint, state the existence of consistent approximate equilibria for prefix-independent Borel payoffs in weakly communicating multiplayer partially observable games; the model and the class of payoffs are different. The recent works of \citet{unbounded} on Blackwell games with one-sided unbounded payoffs, of \citet{yin} on equilibria in multiplayer Blackwell games with perfect monitoring, and of
+\citet{schiffner} on uniform equilibrium in finite stochastic games with public states and actions, concern different payoffs or different observation
+structures. \citet{levy} studies stochastic games in which a player observes with a lag, and asks when that player can still guarantee the undiscounted value. This is a different question from the
+value of one given bounded Borel payoff on plays.
+
+Part~I (Sections~\ref{sec:model} to~\ref{sec:round}) contains the model and the first proof, Part~II (Sections~\ref{sec:second} to~\ref{sec:zerosum}) the second proof, and each can be read without the other. Part~III (Sections~\ref{sec:conseq} to~\ref{sec:scope}) treats several players on the basis of Part~I, and Section~\ref{sec:how} says how the work was carried out.
+
+\partheading{Part I. First proof: continuous security responses}
+\section{The model and a stronger intermediate result}\label{sec:model}
+At dates $t=0,1,\ldots$ the active players choose simultaneously from finite nonempty action sets. Inactive players have a single dummy action and no new signal. The schedule and alphabets are fixed, and each of finitely many players has arbitrarily late active dates. In particular we allow two players alternating forever as in \citet{shmaya}, or finitely many players acting at every date. Write $\Omega$ for the compact product of the stage alphabets of action profiles. At an active date $t$ player $i$ observes the cell $P_{i,t}(h)$ of a deterministic partition of histories $h$ of length $t$. This cell determines the cells of player $i$ at all earlier active dates and the player's own earlier moves (perfect recall). For each player $i$ and any two distinct plays $\omega\ne\omega'$ in $\Omega$, the cells of $\omega$ and $\omega'$ at date $t$ are different for all sufficiently large active dates $t$ of $i$ (eventual perfect monitoring).
+
+The behavioral space $\B_i$ is the countable product of the cell action simplices, with the product topology. Strategies randomize independently. Payoffs are bounded Borel functions on $\Omega$. Positive affine rescaling allows values in $[0,1]$.
+
+\begin{theorem}[Determinacy for bounded Borel payoffs]\label{main}
+For two players with opposed interests and Borel $f:\Omega\to[0,1]$,
+\[
+          L=\sup_x\inf_y \E_{x,y} f
+          =\inf_y\sup_x \E_{x,y} f=U.
+\]
+In particular the gap is zero for Borel payoffs with values in $\{0,1/2,1\}$, for binary actions, and when, for a fixed $k\ge0$, each player observes at date $t$ the player's own earlier moves and all action profiles of dates before $t-k$.
+\end{theorem}
+
+Theorem~1.3 of \citet{shmaya} treats winning sets. Applying it to separate thresholds of $f$ does not provide one strategy working for the entire payoff. We work with the full payoff $f$. The main step is the following statement for several players.
+
+For player $i$ and a tuple $y$ of independent opponents' strategies define
+\[
+ R_i(y)=\sup_x \E_{x,y}u_i,\qquad
+ B_i^N(y)=\inf_{\tilde y:\ \tilde y_{<N}=y_{<N}}R_i(\tilde y).
+\]
+Equality through the first $N$ dates means equality of the behavioral tables at \emph{every} cell of those dates. At $N=0$ the benchmark is the usual upper minmax payoff.
+
+\begin{theorem}[Continuous responses]\label{joint}
+For every finite $N\ge0$ and $\eps>0$ there are continuous maps
+$T_i:\prod_{j\ne i}\B_j\to\B_i$, with full support at every cell, such that
+\[
+        \E_{T_i(y),y}u_i\ge B_i^N(y)-\eps\qquad\text{for every }y .
+\]
+There is an independent behavioral profile $\sigma$ satisfying these inequalities for all players simultaneously, with $y=\sigma_{-i}$ and $T_i(y)=\sigma_i$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{main} from Theorem~\ref{joint}]
+Use payoffs $f$ and $1-f$ and set $N=0$. The two benchmarks are $U$ and $1-L$. The same profile therefore satisfies
+\[
+                 U-\eps\le \E_\sigma f\le L+\eps.
+\]
+Let $\eps$ decrease to zero. Finite rolling delays give the required separation because both players eventually know the first differing bit and remember it.
+\end{proof}
+
+The maps in Theorem~\ref{joint} secure a benchmark specific to an initial table. For $N\ge1$ it is at least the usual minmax payoff $B_i^0$. They need not select best replies to all subsequent prescriptions. Evaluating a map is a mathematical way to choose a strategy before play. No player has to observe an opponent's strategy while playing.
+
+\section{A sequential game with chance}\label{seq}
+We derive the statement on games with chance moves from the determinacy of Borel games with perfect information, to keep track of the purity of the strategies. In the trees considered here every node has at least one and at most finitely many children and is assigned to Max, Min, or chance, with given transition probabilities at the chance nodes. Every action and chance outcome is public, and a strategy may depend on the whole node, that is, on the whole finite path that leads to it.
+
+For Borel winning sets the next lemma is known: determinacy with pure $\eps$-optimal strategies in turn-based stochastic games is stated by \citet[Theorem~2.4]{ummels}, who credit \citet{martin1998} and \citet{maitra}. For bounded Borel payoffs the existence of the value is due to \citet{maitra}. We give a proof of the form we need, with pure strategies and a general bounded Borel payoff.
+
+\begin{lemma}[Pure strategies in sequential games with chance]\label{pure}
+For a Borel payoff $F$ in $[0,1]$ on the branches, this sequential game has a value. Each side has pure strategies guaranteeing it to within any positive error.
+\end{lemma}
+\begin{proof}
+For a node $h$ and vector $a$ of successor labels define the local operator $V_h(a)$ to be respectively $\max_s a_s$, $\min_s a_s$, or the chance average. It is continuous and monotone. For any rational $v\in(0,1)$, form a countable-move perfect-information deterministic offer/challenge game starting at label $v$. At current physical node $h$ with rational label $d>0$, Proposer chooses a rational vector $a_s\in[0,1]$ satisfying $V_h(a)\ge d$. Challenger chooses a child $s$ with $a_s>0$, and the new physical node and label are $hs,a_s$. A legal offer exists (constant $d$). Proposer wins if $\limsup d_n\le F$ on the projected physical path. The winning condition is Borel; Borel determinacy \citep{martin1975} applies.
+
+If Proposer has a winning strategy, Max follows that strategy's offers as auxiliary bookkeeping, and at Max nodes chooses a child with largest label. At Min nodes follow the actual move and at chance nodes the actual outcome. If a zero-labeled child occurs, permanently freeze the label at zero and use arbitrary legal choices. The real label process is a bounded submartingale under any Min strategy by the local inequality. On a tracked path the winning condition gives $F\ge\limsup d_n$; after a freeze $F\ge0$. Convergence and boundedness give $\E F\ge v$.
+
+Suppose Challenger has a winning strategy, and fix positive $e_n$ with $\sum_n e_n\le\eps$. At a position of the
+offer game with node $h$ and label $d$, let $b_s$ be the infimum of $a_s$ over all legal offers $a$ that the winning
+strategy answers with child $s$, and $b_s=+\infty$ if there is no such offer. Put $c_s=\min(1,b_s)$. We claim
+$V_h(c)\le d$. Suppose $V_h(c)>d$. Take $a_s=0$ if $b_s=0$, $a_s=1$ if $b_s=+\infty$, and a rational $a_s\in[0,b_s)$ close
+to $b_s$ if $0<b_s\le1$. By continuity $V_h(a)>d$ if the approximation is close enough, so $a$ is legal. The strategy
+answers with some $s$ with $a_s>0$. Then $b_s\ne0$, and either $a_s<b_s\le 1$ or $b_s=+\infty$; both contradict the
+definition of $b_s$. This proves the claim.
+
+For every position and every child $s$ with $b_s<\infty$ fix once and for all a legal offer that is answered with $s$ and
+has $0<a_s\le b_s+e_n$, where $n$ is the length of $h$. Min keeps a position of the offer game along the actual history.
+At a Min node it moves to a child minimizing $c_s$; at other nodes the actual move is taken. If the actual child $s$ has
+$b_s=+\infty$, the label is set to $1$ for ever, and Min plays arbitrary fixed moves from then on. Otherwise the position
+is extended by the fixed offer for $s$ and the answer $s$, and the new label is $a_s\le c_s+e_n$. The position is a
+function of the actual history, so Min's strategy is pure. At a Min node the chosen $c_s$ equals $V_h(c)$, at a Max node
+every $c_s$ is at most $V_h(c)$, and at a chance node the mean of $c_s$ is $V_h(c)$. So, against any strategy of Max, the
+conditional expectation of the next label is at most $d_n+e_n$, and $d_n+\sum_{k\ge n}e_k$ is a bounded supermartingale.
+The labels converge almost surely to a limit of expectation at most $v+\sum_n e_n$. On a path that is never frozen the
+offer game has been won by Challenger, so $F<\lim d_n$; on a frozen path $F\le1=\lim d_n$. Hence $\E F\le v+\eps$.
+
+Let $w$ be the supremum of rational starting labels for which Proposer wins, including 0. For rational $v>w$ Proposer has no winning strategy, so Challenger has one. The two implications give pure lower security arbitrarily close to $w$ and pure upper security arbitrarily close to $w$, with endpoints trivial. Thus the value is $w$.
+\end{proof}
+
+\section{Declaring the opponents' tables}\label{decl}
+The idea of declared mixtures with chance draws is due to \citet{shmaya}. In his auxiliary game both players declare contingent mixtures and chance draws the actions. Here only the opponents of one player declare, and the responding player moves.
+
+For each prefix length $m\ge1$ there is a date $D_m\ge m$ such that at every active date $t\ge D_m$ each active player's observation determines the first $m$ action profiles. To see this, fix a player $i$ and $m$. The set $K_m$ of pairs of plays with different prefixes of length $m$ is closed and open in the compact space $\Omega\times\Omega$. For an active date $t$ of player $i$ let $E_t$ be the set of pairs in $K_m$ whose prefixes of length $t$ lie in the same cell of $P_{i,t}$. This set depends on finitely many coordinates, so it is compact. If $t<t'$ are active dates of player $i$, then by perfect recall the cell at $t'$ determines the cell at $t$, so $E_{t'}\subseteq E_t$. By eventual perfect monitoring no pair lies in all the sets $E_t$. Compactness gives an active date of player $i$ with $E_t=\varnothing$, and then $E_{t'}=\varnothing$ at every later active date $t'$ of player $i$. If two histories of length $t'$ lie in the same cell, extend them to plays; as $E_{t'}=\varnothing$, their first $m$ action profiles agree. Take a common deadline for all players and increase the deadlines to be strictly increasing in $m$. Write
+\[
+                   \rho(t)=\max\big(\{0\}\cup\{m:D_m\le t\}\big).
+\]
+Then $\rho(t)\le t$ and $\rho(t)\to\infty$. This is a direct consequence of Lemma~4.1 of \citet{shmaya}, which shows that every action is observed by the opponent from some date on, whatever the play; here it is stated for whole prefixes and with one monotone function.
+
+Fix $i$ as Max. Give each opponent $j$ a nonempty finite set of allowed action distributions at every cell, possibly a singleton. Let $\G_{-i}$ be the product of these finite discrete sets. A point $Q$ specifies all opponents' behavioral rows. Write $\Splan_i$ for the compact product of player $i$'s pure choices at their cells.
+
+\begin{lemma}[One-sided responses]\label{response}
+For every $\alpha>0$ there exists a continuous map $X_i:\G_{-i}\to\Splan_i$ satisfying
+\[
+         \E_{X_i(Q),Q}u_i\ \ge\
+           \inf_{\tilde Q\in\G_{-i}}R_i(\tilde Q)-\alpha
+           \qquad(Q\in\G_{-i}).
+\]
+\end{lemma}
+\begin{proof}
+Use a sequential game with one group of moves for each physical date $s$.
+\begin{enumerate}
+\item Chance announces player $i$'s observation at $s$, or a dummy if inactive.
+\item Min declares full tables for every opponent $j$ and active date $t$ of $j$ with $\rho(t)=s$. The batch is finite. Its entries must lie in the allowed sets.
+\item Player $i$ chooses the action at $s$, or the dummy.
+\end{enumerate}
+The declaration precedes $i$'s fresh action. Opponents' physical moves are latent. To specify chance, let $\tau$ be the transcript through group $s-1$, and let $C_s(\tau)$ consist of the physical length-$s$ histories matching the recorded observations and actions of $i$. With $h_{<t}$ denoting a prefix and $h_{j,t}$ a physical action, define
+\[
+ w_\tau(h)=\prod_{t<s}\prod_{j\ne i}
+      q^\tau_{j,t}\big(P_{j,t}(h_{<t})\big)(h_{j,t}) .
+\]
+Omit inactive factors. All the needed tables have already been declared. Normalize these weights over $C_s(\tau)$ and report the observation induced by the resulting distribution. Keep every physically compatible observation legal, including those of zero probability. If the normalizer is zero, use any law on the compatible observations. By perfect recall every cell of player $i$ at date $s$ that meets $C_s(\tau)$ is contained in $C_s(\tau)$. Hence $C_s(\tau)\ne\varnothing$ at every node.
+
+Let $z$ be an infinite path of this tree, with transcripts $\tau_s$ through group $s-1$. The sets $C_s(\tau_s)$ are nonempty and finite, and every element of $C_{s+1}(\tau_{s+1})$ extends an element of $C_s(\tau_s)$. By compactness there is a play all of whose prefixes of length $s$ lie in $C_s(\tau_s)$, for every $s$. It is unique: at each active date $t$ of player $i$ the observation announced in $z$ determines the prefix of length $\rho(t)$, and $\rho(t)\to\infty$ along these dates. Denote this play by $\pi(z)$. Its first $m$ action profiles are determined by the groups of $z$ up to the first active date $t$ of player $i$ with $\rho(t)\ge m$, and this $t$ does not depend on $z$. Hence $\pi$ is continuous on the compact space of infinite paths. Pay $u_i\circ\pi$ in this finite-branching game.
+
+\paragraph{Implementing a pure declaration strategy.}
+Fix a pure strategy $M$ for Min. At a physical decision of opponent $j$ at $t$, set $s=\rho(t)$. Player $j$ already knows the physical prefix of length $s$. It determines all earlier observations and actions of $i$, and also the current observation at $s$, which depends only on that prefix. Replaying $M$ recovers the previous batches and the batch at $s$. The action of $i$ at $s$ is never required. Player $j$ uses the declared row for its actual cell at $t$, with its own private draw. This defines a tuple $y_M$ of independent behavioral strategies. Different cells at $t$ may use tables obtained from different replays. Each resulting row is allowed.
+
+Fix also a pure auxiliary strategy $X$ of Max. In the original game player $i$ can reconstruct the transcript through the current batch from the remembered observations and own actions, using fixed $M$. This implements $X$ by a pure plan. In the other direction any original pure response is available in the auxiliary game by ignoring declarations.
+
+\paragraph{The joint law.}
+Let $H_s$ be the random physical prefix and $Z_{<s}$ its transcript reconstructed with $M$. For each transcript $\tau$ consistent with the two pure strategies,
+\begin{equation}\label{jointlaw}
+ \Pr\{H_s=h,\ Z_{<s}=\tau\}
+          =\one_{\{h\in C_s(\tau)\}}\, w_\tau(h).
+\end{equation}
+Indeed, on that set of histories, induction through the groups fixes the same declarations under $M$ and the same pure actions of $i$ under $X$. The remaining factors are exactly the independent opponents' rows in $w_\tau$. Outside the set the joint event is empty, although the prefix itself may occur in another transcript. Normalizing \eqref{jointlaw} at each positive-probability transcript gives the chance kernel.
+
+Let $W_\tau=\sum_{h\in C_s(\tau)}w_\tau(h)$. By \eqref{jointlaw} this is the probability of $\{Z_{<s}=\tau\}$ in the original game. By induction on $s$ it is also the probability of $\tau$ in the auxiliary game: chance multiplies the weight by the relative weight of the announced observation, a move of player $i$ changes no weight, and the total weight is preserved when the opponents' actions at date $s$ are added to the histories, because the rows of the tables sum to one. In particular a node with $W_\tau=0$ is reached with probability zero in both games. The transcript laws therefore agree at all finite depths. For a play $\omega\in\Omega$ let $\Theta(\omega)$ be the auxiliary path formed by player $i$'s observations and moves along $\omega$ and the declarations of $M$. Then $\Theta$ is continuous and $\pi(\Theta(\omega))=\omega$. The equality of the finite transcript laws says that the auxiliary law is the image under $\Theta$ of the law of the original play. Its image under $\pi$ is therefore the law of the original play, and the expectations of all bounded Borel payoffs agree.
+
+\paragraph{Value and continuity.}
+Against fixed behavioral opponents, pure responses suffice for the supremum. One can sample a behavioral plan's cell choices independently in advance and integrate over those pure plans. For fixed pure $M$, the auxiliary supremum over pure strategies of Max is thus exactly $R_i(y_M)$. Every $y_M$ lies in $\G_{-i}$. Conversely, each $Q\in\G_{-i}$ equals $y_M$ for the strategy $M$ that declares the tables of $Q$ on schedule and ignores the transcript. Let $w$ be the auxiliary value. By Lemma~\ref{pure}, Max has pure strategies securing $w-\eta$ against every $M$, so $R_i(y_M)\ge w$ for every $M$, and Min has pure strategies $M$ with $R_i(y_M)\le w+\eta$, for every $\eta>0$. Hence $w=\inf_{Q\in\G_{-i}}R_i(Q)$.
+
+Fix one pure $\alpha$-secure auxiliary strategy for Max. Its implementation against the fixed declarations $Q$ defines $X_i(Q)$. At each cell it reads only finitely many discrete table entries, including on unreached histories where one can use a fixed default for inconsistent transcripts, that is, transcripts in which $i$'s recorded actions differ from those of the fixed strategy. Hence it is continuous in the product topology and has the asserted guarantee.
+\end{proof}
+
+\section{Continuous rounding and a fixed point}\label{sec:round}
+The use of finite grids of mixed actions follows Corollary~4.3 of \citet{shmaya}, and the coupling estimate follows his Lemma~4.2.
+
+\begin{proof}[Proof of Theorem~\ref{joint}]
+Choose $0<\alpha<\min(1,\eps/4)$. Use positive meshes $\delta_{jt}$ with $\sum_{j,t}\delta_{jt}<\alpha$. At every cell $I$ of player $j$ at date $t$ take a finite $\delta_{jt}/2$-net $D_I$ for the action simplex in total variation. For each fixed tuple of opponents' net tables through dates $t<N$, apply Lemma~\ref{response} with those rows fixed as singletons and all later rows free on their nets. Paste the resulting maps on these finitely many disjoint open and closed pieces. This gives a continuous pure-plan map $X_i$ satisfying
+\[
+                    \E_{X_i(Q),Q}u_i\ge B_i^N(Q)-\alpha .
+\]
+Indeed the infimum over the grid extensions of the fixed prefix is at least the infimum over all its extensions.
+
+\paragraph{Rounding in law.}
+For an opponents' tuple $y$, independently sample a net point at each opposing cell $I$, assigning probability to $q\in D_I$ proportional to
+\[
+                     \big(\delta_{jt}-\TV(q,y_I)\big)^+ .
+\]
+The denominator is positive by the half-mesh choice. The product law $\lambda_y$ on net tables varies weakly continuously in $y$ since each cylinder probability is continuous and continuous functions on the compact product are uniformly approximated by cylinder functions.
+
+For any supported $Q$, couple the actions under $Q$ and $y$ until their first discrepancy, using the same response of $i$ on both sides. At most one cell of each opponent is visited per date, so a union bound gives whole-play disagreement probability below $\alpha$, uniformly over responses. Also
+\[
+                         |B_i^N(Q)-B_i^N(y)|\le\alpha .
+\]
+For this inequality attach the same arbitrary continuations to the two prefixes of tables. Conditional on matching through the first $N$ dates the plays can then be identical forever. Take the supremum over responses and infimum over the common continuation set. Thus
+\begin{equation}\label{round}
+             \E_{X_i(Q),y}u_i\ge B_i^N(y)-3\alpha.
+\end{equation}
+
+\paragraph{One full-support mixture.}
+Let $m_i$ be the product of uniform action distributions over player $i$'s pure-plan cells. Form the mixed plan
+\[
+               \mu_i(y)=(1-\alpha)(X_i)_*\lambda_y+\alpha m_i .
+\]
+This law varies weakly continuously, and every finite specification of cell actions has positive probability. For a cell $I$ let $A_I$ be the event that the sampled plan matches the earlier own actions at the earlier cells remembered at $I$. Define
+\[
+          T_i(y)_I(a)=
+          \frac{\mu_i(y)(A_I\cap\{p:p(I)=a\})}{\mu_i(y)(A_I)}.
+\]
+These positive ratios of probabilities of open and closed cylinders are continuous. Perfect recall makes $A_I$ well-defined. The passage from mixed plans to behavioral strategies is Kuhn's theorem \citep{kuhn}; for infinite games see \citet{aumann}. Let $I_1,\ldots,I_k$ be player $i$'s cells along a finite play and $a_1,\ldots,a_k$ the own actions there. By perfect recall $\mu_i(y)(A_{I_1})=1$ and $A_{I_{j+1}}=A_{I_j}\cap\{p:p(I_j)=a_j\}$. Hence the ratios telescope, $\prod_{j\le k}T_i(y)_{I_j}(a_j)=\mu_i(y)(A_{I_k}\cap\{p:p(I_k)=a_k\})$, which is the mixed plan's probability of all its prescribed own actions. Multiplying by the same opponents' factors gives the same cylinder laws and hence the same law on all Borel sets. Integrating \eqref{round} against the private sampling law with the actual opponents $y$ fixed, the uniform mixture costs at most $\alpha$ more. Borel measurability of the integrand follows first for cylinders and then by the monotone class theorem. Consequently
+\[
+                        \E_{T_i(y),y}u_i\ge B_i^N(y)-4\alpha .
+\]
+
+\paragraph{Fixing the responses.}
+The maps together define a continuous self-map $T$ of the product of behavioral simplices. Enumerate all cells. Hold the coordinates after the first $k$ fixed at uniform distributions and apply Brouwer's theorem to the first $k$ output coordinates. A converging subsequence of the resulting profiles exists by compact metrizability. Each fixed coordinate eventually satisfies its fixed point equation, so continuity gives $T(\sigma)=\sigma$ at the limit. The payoff inequalities hold by evaluating the response guarantee directly at $\sigma$. No limit of expected Borel payoffs is taken. Each player's strategy uses only their own cell and independent random draws.
+\end{proof}
+
+\paragraph{What the argument needs.}
+The argument uses only finite-dimensional Brouwer fixed points and a compactness argument on the fixed point equations. The guarantee holds for every fixed finite prefix length and for all independent opponent profiles.
+
+\partheading{Part II. Second proof: block scores and separation}
+This part proves Theorem~\ref{main} again, without the continuous security responses and without the Brouwer fixed point. It rests on different analytic tools and treats the transfer of information between the players in a different way. The part is self-contained and its notation is its own; in particular $\rho$ denotes a number here, not the function of Part~I.
+
+\section{Restatement and scope of the second proof}\label{sec:second}
+Let two players choose actions alternately at dates $0,1,\ldots$ in a fixed nonempty finite set $A$. Player 1 maximizes and player 2 minimizes. The information at date $n$ is a partition of $A^n$. A player remembers previous information and own choices. Distinct infinite records are in different cells at every sufficiently late date. These are the recall and monitoring assumptions in Definitions~1.1 and~1.2 of \citet{shmaya}. We use independent behavioral strategies throughout.
+
+\begin{theorem}[Determinacy, restated for alternating moves and general fixed schedules]\label{th:main}
+For every Borel $f:A^{\N}\to[0,1]$,
+\[
+  \sup_x\inf_y \E_{x,y}f=\inf_y\sup_x \E_{x,y}f.
+\]
+The conclusion also holds for every fixed schedule in which each player has arbitrarily late active dates, with finite action sets that may depend on the date, and for simultaneous choices, under perfect recall and deterministic eventual perfect monitoring for each player.
+\end{theorem}
+
+\noindent This second proof uses Martin's Borel determinacy theorem for games of perfect information \citep{martin}, finite-dimensional separation and standard martingale convergence results. No theorem on approximate equilibria is used. Apart from Borel determinacy and the elementary compactness argument for revelation dates, neither this proof nor the one in Part~I depends on the other.
+
+\paragraph{Why the payoff matters.}
+Theorem~1.3 of \citet{shmaya} is for an event. His comparison with a public stochastic game uses a compact subset of that event. Section~6 of the same article identifies the problem with approximating a general payoff in this way. In fact \citet[Section~7]{reg} give a game where upper semicontinuous minorants lose value. Different threshold events can require incompatible actions. We use one sequence of scores for the entire function $f$.
+
+\section{What the players know at a cut}\label{sec:blocks}
+There exist cuts $0=d_0<d_1<\cdots$ such that by $d_{k+1}$ both players know the prefix through $d_k-1$. Fix a player and a prefix length $d$. On the compact space of pairs of records differing before $d$, indistinguishability at that player's successive turns gives decreasing closed sets with empty intersection. One is empty. Take a sufficiently late cut for both players and iterate. We may put the cut strictly after the two turns used in this argument. The deadlines are deterministic and common knowledge.
+
+Write $z_k$ for the block from $d_{k-1}$ through $d_k-1$, $k\ge1$. Insert an empty $z_0$. At step $n\ge0$ the public record $h$ consists of the blocks strictly before $z_n$. The block $z=z_n$ is pending. During the next block $w=z_{n+1}$ the players use exactly their actual information, which may already include parts or all of $z$. At the end of $w$ they can both use $hz$ as a public record. At step zero the first real block is $w$.
+
+For a general fixed schedule, inactive players have a dummy action, simultaneous choices are ordered with the second mover uninformed of the first, and each cut is placed after a further turn of both players. Only the finiteness of every block and the fact that one player moves at each step are used below.
+
+\paragraph{One-sided likelihoods.}
+With $h$ fixed, let $Z$ be the set of words for $z$. A prescription on $z$ specifies behavioral choices on each original information cell restricted to the fixed prefix $h$. Let $p(z)$ be the product of player 1's action probabilities along $z$, with $y(z)$ the corresponding product for player 2. Denote their sets by $X,Y$. Put
+\[
+ [p,y]a=\sum_{z\in Z}p(z)y(z)a(z),\qquad [p,y]\one=1 .
+\]
+The individual vectors usually do not sum to one. For a nonnegative multiple of a vector from $X$ or $Y$ we call that multiplier its mass. Write $X^+,Y^+$ for the corresponding cones. At the empty block both polytopes are singletons with coordinate one.
+
+Let $\X,\Y$ be the analogous two-block polytopes, using the original cells on $z,w$ restricted to $h$. We keep both first-block and two-block coordinates. Write
+\[
+ P=(p,p_z),\qquad P(z,w)=p(z)p_z(w),
+\]
+and likewise $Q=(y,y_z)$. Here $p_z\in X_{hz}$ is a conditional likelihood after fixing $z$. At $p(z)=0$ any version can be used. The notation for $\X$ does \emph{not} permit choosing $p_z$ independently for different $z$. The products $P(z,w)$ must arise from one admissible prescription. Analogous conventions apply to scaled elements. Linearity in two-block variables refers to the product coordinates and their first-block marginals.
+
+\begin{lemma}[Likelihood polytopes and posterior weights]\label{lem:recall}
+These sets are compact convex polytopes. An extension in $\X$ with prescribed first likelihood $p$ can be implemented after the actual $p$-block using only the player's private information. Upon public disclosure of $z$, the conditional pending likelihood is $p_z$. The same holds on the other side. A finite mixture of extensions with nonnegative weights uses posterior weights proportional to each weight times the corresponding own likelihood.
+\end{lemma}
+\begin{proof}
+Sampling all cell choices in advance gives a mixture of finitely many pure prescriptions. Conversely, at a private cell select the next action according to the mixture conditional on consistency with the player's earlier choices at the cells visited. Perfect recall makes that event well-defined. Its probability is the player's prefix likelihood. Multiplying the resulting ratios telescopes, including for paths of zero likelihood by arbitrary choices after the first zero. This proves the polytope assertion and the mixture rule. Equal terminal own likelihoods give equal prefix likelihoods by summing over completions against uniform continuation choices of the other player. Thus an extension with the same first likelihood can use the already played first prescription. After $z$ is public, the player's earlier private data in $z$ are determined by $h,z$. The player's own product for $w$ is known by recall even if $w$ is still hidden in part. Opposing likelihoods cancel from each posterior.
+\end{proof}
+
+The fixed $h$ describes a pending block conditional on $h$. When that block was actually played, parts of $h$ could still be hidden. The preceding two-block extension imposed exactly those restrictions. All later choices use $h$ only once it is available.
+
+\section{A perfect-information game}\label{sec:aux}
+Fix $0<\rho<1/4$. Use step parameters
+\[
+ e_n=\frac{\rho}{4(n+1)^2},\quad \delta_n=e_n/8,\quad
+ a_n=e_n/100,\quad K_n=\left\lceil 2000(1+\log(1/a_n))\right\rceil .
+\]
+Write $e,\delta,K$ for the current parameters. A test at $h$ consists of a strictly positive $q\in Y$ and a function $g:Z\to[-1,2]$ with
+\[
+ t(p)=[p,q]g\ge0\qquad(p\in X).
+\]
+An answer is a pair $(p,b)$ where $p\in X$ and $b$ is affine on $Y$, extended homogeneously to $Y^+$, satisfying
+\begin{equation}\label{eq:ans}
+ b(y)\le 1\quad(y\in Y),\qquad b(q)\ge t(p)+\delta .
+\end{equation}
+An affine function is recorded by its values at the finitely many vertices. Answers may be signed. The answer space is compact, possibly empty. Indeed a strictly positive likelihood belongs to the relative interior of $Y$. All cells are reached against a uniform opponent, so all local choices are positive, giving a mixture with every pure plan of positive weight. For each vertex $y$, write $q=\lambda y+(1-\lambda)y'$ with $\lambda>0$. Equation~\eqref{eq:ans} bounds $b(y)$ below by $-(1-\lambda)/\lambda$.
+
+\paragraph{Changing a pending likelihood.}
+For any family of answers at a child, adjoin the dummy pairs $(p,0)$ for every $p$ there. Form finite convex combinations $(\bar p,\bar b)$ of this enlarged family. For any desired $p'$ allow a certificate $(p',b')$ with
+\begin{equation}\label{eq:sat}
+ b'(y)\le\bar b(y)-\sum_s y(s)(\bar p(s)-p'(s))^+ \quad\text{for every $y$ in the child's polytope.}
+\end{equation}
+Here $s$ ranges over the child's pending words and $b'$ is affine. Denote this operation by $\C$. The resulting set is convex by convexity of the positive part, and every certificate is bounded above by one. Reapplying the operation adds nothing, by the triangle inequality for the one-sided loss. Its interpretation in play is proved in Section~\ref{sec:lower}.
+
+\paragraph{Moves.}
+Start with the empty block and constant $g=c$ for $0\le c\le1$. At each node with a test, player I loses immediately if it admits no answer. Otherwise I proposes a score $m:Z\to[-K,K]$ and a finite nonempty list of distinct pairs $(z,\text{child test at }hz)$. Individual children may have no entries. The following requirement defines legality.
+
+For \emph{every} simultaneous assignment of one answer to each listed test, there must exist $P\in\X$, certificates $(p_z,b_z)$ in $\C$ of the assigned family at each $z$, and an affine $b$ on $Y$ satisfying
+\begin{align}
+ b(q)&>t(p)+\delta,\label{eq:strict}\\
+ b(y)&\le[p,y]m \quad (y\in Y),\label{eq:score}\\
+ b(y)&\le \sum_z p(z)y(z)b_z(y_z) \quad (Q\in\Y).\label{eq:move}
+\end{align}
+If an answer set is empty the universal condition is vacuous. At $p(z)=0$ the certificate can be dummy. The bound $b\le1$ follows from \eqref{eq:move}. If I has no legal move, II wins. Otherwise II selects one listed pair. Its word becomes public in this auxiliary game and play continues from the selected test. On an infinite run I wins precisely when
+\begin{equation}\label{eq:terminal}
+ \limsup_{N\to\infty}\frac1N\sum_{n=0}^{N-1}m_n(z_n)\le f(z_1z_2\ldots).
+\end{equation}
+
+The game is determined by Theorem~2.1.9 of \citet{martin}. Take the move sets with the discrete topology. Legal positions form a tree, scores and words depend on finite prefixes and $f$ is Borel. The stopping convention gives a Borel payoff by padding stopped runs. Martin's theorem applies to trees over arbitrary sets of moves.
+
+\paragraph{Two elementary facts about legality.}
+For a fixed list, existence of the witnesses with the strict inequality is open in the tuple of assigned answers. Keep $P$ and the convex weights fixed. Use equality in \eqref{eq:sat}, which only helps, and reduce $b$ by a uniformly small constant when the tuple changes. All changes tend uniformly to zero on the compact opposing polytopes. Conversely for a fixed list of answerable tests the constraints with weak inequality in \eqref{eq:strict} can be imposed as closed constraints on compact variables. Use the weights of the assigned answers and one dummy per child. Use equality in \eqref{eq:sat} and multiply its expression by $p(z)$ in \eqref{eq:move}. The term $p(z)(\bar p(w)-p_z(w))^+$ then reads $(p(z)\bar p(w)-P(z,w))^+$. This avoids conditioning at zero. We will use both facts.
+
+\section{Transferring a win of I}\label{sec:lower}
+Fix a winning strategy of I. Its finitely branching tree of possible responses has only answerable tests. We choose an answer $(p,b)$ at every node together with $P\in\X$ whose first likelihood is this $p$, and certificates $(p_z,b_z)\in\C$ of the answers chosen at the listed children, such that \eqref{eq:score}, \eqref{eq:move} and $b(q)\ge t(p)+\delta$ hold. Up to a finite depth this is possible: take any answers at the frontier and work back. Legality applied to the answers already chosen at the children gives $P$, the certificates and $b$, and $(p,b)$ is an answer at the node because $b\le1$. The answer spaces and the weights are compact, there are finitely many nodes at each depth, and the constraints, written with equality in \eqref{eq:sat} and multiplied by $p(z)$, are closed. A compactness argument over the depths gives one choice on the whole tree.
+
+\paragraph{The law of a step.}
+We describe a player with private memory. This is equivalent to a behavioral strategy by the same conditioning argument as in Lemma~\ref{lem:recall}, now applied at each finite private history. Fix an arbitrary opposing behavioral strategy throughout the verification. Conditional on public $h$ and the auxiliary labels resolved so far, the pending likelihoods are some $p'$ and the actual opponent's $y$. As an invariant there is an incoming certificate $(p',b')$ formed by \eqref{eq:sat} from a mixture $\lambda_j$ of answers $(p_j,b_j)$ at the candidate nodes, possibly including a dummy. At the root take the single selected answer. For the actual opponent let $Q=(y,y_z)$ be its two-block prescription.
+
+For each real label $j$ take its chosen $P_j=(p_j,p_{j,z})$. For a dummy use any extension, zero score and a zero outgoing promise. Use the continuation prescription of the mixture $\sum_j\lambda_jP_j$ during $w$, on the already played pending block $p'$. More precisely, at each cell in $w$ use the behavioral prescription of this mixture, arbitrarily where its own prefix weight is zero. This is a single prescription on the actual cells. Once $z$ is public, retain the construction with probability $\min(1,\bar p(z)/p'(z))$, and on retention sample $j$ with weights proportional to $\lambda_jP_j(z,w)$. On a missing reference likelihood declare failure. Null histories require no ratio. All draws are private. A dummy or a failure means arbitrary legal play from then on and zero subsequent scores and promises.
+
+The identity behind this procedure is that the retained mass on $(j,z,w)$ equals
+\begin{equation}\label{eq:ret}
+ \lambda_j p_j(z)y(z)\min\{1,p'(z)/\bar p(z)\}\,p_{j,z}(w)y_z(w).
+\end{equation}
+Terms with $\bar p(z)=0$ are zero. Indeed the continuation of the mixture given $z$ has own product $\sum_j\lambda_j P_j(z,w)/\bar p(z)$. Multiplying by the actual pending likelihood and the two sampling probabilities gives \eqref{eq:ret}. Thus, after conditioning on $z$ and a retained real label, the next pending own likelihood is $p_{j,z}$ and its outgoing certificate is exactly the one chosen in \eqref{eq:move}. The opponent's next likelihood is $y_z$. The next mixture index is still unresolved. More explicitly, after the root, the label sampled now settles which response II made to the preceding list and fixes I's current proposal. Its child label is settled one step later. All choices within that current list use the same current score. The two delayed selections therefore concatenate along every surviving path. This proves the invariant. It also explains why choosing a label by looking at later blocks would be invalid.
+
+\paragraph{Convergence.}
+Let $\mathcal F_n$ record the disclosed prefix, resolved labels and survival status before step $n$, excluding the pending word. Let $B_n=b'(y)$ at that step. Let $M_n=m_j(z)$ on a retained real label and zero otherwise. Use $B_n=0$ once inactive. The conditional probability of a likelihood failure is
+\[
+ D_n=\sum_z y(z)(\bar p(z)-p'(z))^+
+     =\sum_z y(z)(p'(z)-\bar p(z))^+ .
+\]
+It is zero once inactive. In comparing \eqref{eq:ret} with the reference mixture, the removed mass is $D_n$. The reference next promise is at most one, regardless of its negative part. Equations~\eqref{eq:sat}--\eqref{eq:move} therefore give
+\[
+ \E[B_{n+1}\mid\mathcal F_n]\ge B_n,\qquad
+ \E[M_n\mid\mathcal F_n]\ge B_n-K_nD_n .
+\]
+Indeed the unthinned expectations are both at least $\bar b(y)$, and removing mass costs at most $D_n$ and $K_nD_n$, respectively. All variables are integrable at fixed depth by finite branching. Since failure occurs at most once, $\sum_n\E D_n\le1$ and $\sum_nD_n<\infty$ almost surely.
+
+The nonnegative supermartingale $1-B_n$ converges almost surely and Fatou gives $\E B_\infty\ge B_0$. For either transfer we use
+\begin{equation}\label{eq:slln}
+ \frac1N\sum_{n<N}(M_n-\E[M_n\mid\mathcal F_n])\longrightarrow0
+ \quad\text{almost surely}.
+\end{equation}
+Indeed $M_n$ is $\mathcal F_{n+1}$-measurable and $|M_n|\le K_n$. The series of centered increments divided by $n+1$ is an $L^2$-bounded martingale since $\sum_n K_n^2/(n+1)^2<\infty$. Apply convergence and Kronecker's lemma. Also $N^{-1}\sum_{n<N}K_nD_n\to0$. On survival the selected labels give an actual run of I's winning strategy. On termination the score average tends to zero. Thus $f\ge B_\infty$ almost surely and
+\begin{equation}\label{eq:lower}
+ \inf_y \E_{x,y} f\ge c
+\end{equation}
+for the single implemented strategy $x$. We have used no integrable uniform bound on the raw score averages.
+
+\section{A bound independent of block length}\label{sec:weak}
+The next estimate is needed because even the number of hidden bits can grow faster than any prescribed function of the block index.
+
+\begin{lemma}[An estimate independent of block length]\label{lem:weak}
+Let $p=p_0+p_1\in X$, $q=q_0+q_1\in Y$, with summands in their respective cones. Under the law $\mu(z)=p(z)q(z)$ let $F=p_1/p$, $G=q_0/q$ on its support. Put $\beta=\E F$, $\gamma=\E G$ and $D=\E|F-G|$. Then
+\[
+ 0\le F,G\le1,\qquad \E FG=\beta\gamma,\qquad
+ \operatorname{Var}F+\operatorname{Var}G\le D .
+\]
+For $0<a<1$, each of $\E|F-\beta|$ and $\E|G-\gamma|$ is at most
+\[
+    a+58D\log(1/a).
+\]
+\end{lemma}
+\begin{proof}
+The means are the corresponding masses. The identity $[p_1,q_0]\one=\beta\gamma$ gives zero covariance, and $(F-G)^2\le|F-G|$ gives the variance bound. With respect to the full successive action history in the block, the conditional expectations of $F$ are the ratios of the corresponding prefix likelihoods. To see this, sum both likelihood products over all continuations of the prefix. This process changes only on player 1's moves. The other ratio changes only on player 2's moves. Therefore each centered terminal ratio is a martingale transform, with predictable coefficients bounded by one in modulus, of the martingale ending in $F-G-(\beta-\gamma)$ and starting at zero.
+
+Here are details of the weak estimate used for this transform. Let $L_0=0,\ldots,L_d$ be a martingale on a finite space, $r=\E|L_d|$, and $\tau$ the first $k$ with $|L_k|>\lambda$, or infinity. Conditional Jensen gives $\Pr(\tau\le d)\le r/\lambda$ and $\E|L_{\tau\wedge d}|\le r$. Set
+\[
+ Z_k=\one_{\{k<\tau\}}\Delta L_k,\qquad J_k=\one_{\{k=\tau\}}\Delta L_k,\qquad U=\sum_k Z_k.
+\]
+Then $|U|\le\lambda$, $\E|U|\le 2r$, $\sum_k\E|J_k|\le2r$. The last bound uses $|L_{\tau-1}|\le\lambda$ on a hit. Since $Z_k+J_k$ are stopped martingale increments, telescoping squares gives
+\[
+ \sum_k\E Z_k^2=\E U^2+2\sum_k\E[L_{k-1}J_k]\le6\lambda r .
+\]
+For any predictable $|v_k|\le1$, the centered transform of $Z_k$ has second moment at most $6\lambda r$, and the predictable part of $\sum v_k Z_k$ has expected absolute value at most $2r$. Off the hit event the full transform equals this sum. Chebyshev and Markov at $\lambda/2$, plus the hit probability, give
+\[
+ \Pr\big\{|\textstyle\sum v_k\Delta L_k|>\lambda\big\}\le29r/\lambda.
+\]
+Here $r\le2D$. The centered ratios have modulus at most one. Integrating the tail, using the bound one below $a$, proves the result.
+\end{proof}
+
+\section{How to respond to a winning strategy of II}\label{sec:dual}
+Fix a position reached under a winning strategy of II. Assume for now that its test has an answer. Keep the entire auxiliary history fixed. First fix the proposed score $m$, without yet fixing a list. Call a child pair \emph{available} if some legal list with this score makes II's fixed strategy select that pair. The continuation after such a selection is winning for II.
+
+\begin{lemma}[One assignment for all unavailable pairs]\label{lem:avoid}
+For each $m$ there is one simultaneous assignment of answers to all unavailable pairs such that no finite list of them has witnesses \eqref{eq:strict}--\eqref{eq:move} for that assignment.
+\end{lemma}
+\begin{proof}
+An unavailable pair has nonempty answer space since otherwise its singleton list would force it. Any finite nonempty list of unavailable pairs is illegal and therefore has a defeating assignment. The same assignment defeats every sublist, since more answers only enlarge $\C$. The empty list cannot witness positive progress, as all dummy bounds are at most zero. The closed sets of defeating assignments have the finite intersection property in the product of the compact answer spaces, by the openness proved in Section~\ref{sec:aux}. Take a point of their intersection.
+\end{proof}
+
+For each $m,z$ form $C_{m,z}$ by applying $\C$ to the answers so assigned at $z$. Each membership witness uses finitely many answers. We will want tests that dominate these sets.
+
+\begin{lemma}[Tight caps]\label{lem:cap}
+At a child, put $V(x)=\sup\{b(u):(x,b)\in C_{m,z}\}$ for fixed $u\in Y_{hz}$, possibly on the boundary. For every $x_*$ there is $k$ with entries in $[-1,2]$ such that
+\[
+ [x,u]k\ge V(x)\quad\text{for all }x,\qquad [x_*,u]k=V(x_*).
+\]
+\end{lemma}
+\begin{proof}
+The function $V$ is concave with $0\le V\le1$. By \eqref{eq:sat},
+\[
+ V(x)-V(x_*)\le \sum_s u(s)(x(s)-x_*(s))^+
+ =\max_{0\le d\le1} [x-x_*,u]d.
+\]
+There is a single $d$ satisfying the bound simultaneously for all $x$. Indeed, for any finite set of $x$'s this follows from finite minimax and concavity at every convex combination. Compactness gives the rest. Add the constant $V(x_*)-[x_*,u]d$ to $d$.
+\end{proof}
+
+\paragraph{The simultaneous bounds.}
+An option consists of a score $m$ in the current cube, a legal two-block $Q=(y,y_z)\in\Y$, and for each $z$ a cap $k_z\in[-1,2]^{Z_{hz}}$ satisfying
+\[
+ [x,y_z]k_z\ge b(y_z)\qquad ((x,b)\in C_{m,z}).
+\]
+In particular these expected caps are nonnegative. Its continuation cost and score are
+\[
+ L(P)=\sum_z p(z)y(z)[p_z,y_z]k_z,\qquad H(p)=[p,y]m .
+\]
+The cost is linear in two-block likelihoods. We allow nonnegative weights on options without imposing a total mass in advance.
+
+\begin{lemma}[Separation]\label{lem:sep}
+There are finitely many options indexed by $i$ with weights $\lambda_i\ge0$. Writing $\widehat q=\sum_i\lambda_i y_i$ and $d(p)=\sum_zp(z)|q(z)-\widehat q(z)|$, they satisfy
+\begin{align}
+ \sum_i\lambda_i L_i(P)+d(p)&\le t(p)+e &&(P\in\X),\label{eq:dual1}\\
+ \sum_i\lambda_i H_i(p)+K d(p)&\le t(p)+e &&(p\in X).\label{eq:dual2}
+\end{align}
+\end{lemma}
+\begin{proof}
+Suppose there is no such sum. For each vertex of $\X$ in the first inequality and of $X$ in the second, replace the absolute values by every choice of coordinate signs. This is a finite linear system in the conic hull of the option columns. In detail, for sign vector $\sigma$ and first row the column is $L_i(P)-\sum_z p(z)\sigma(z)y_i(z)$ and the right side is $t(p)+e-\sum_z p(z)\sigma(z)q(z)$. The second row uses $H_i$ and $K\sigma$. Even strict feasibility fails. Separate the convex cone from the open box strictly below the vector of right sides. The separator is nonnegative, with the weighted sum of right sides at most zero and every weighted column nonnegative. Normalize the weights to sum to one.
+
+Collecting the first rows gives a scaled $P_0=(p_0,p_{0,z})$ of mass $\alpha$ and the second rows give $p_1$ of mass $\beta=1-\alpha$. Set $p=p_0+p_1\in X$. The signed terms give a functional $r(y)=\sum_z c(z)y(z)$ with
+\begin{align}
+ |c(z)|&\le p_0(z)+Kp_1(z),\qquad r(q)\ge t(p)+e,\label{eq:r}\\
+ L(P_0)+[p_1,y]m&\ge r(y)\qquad\text{for every option}.\label{eq:sep}
+\end{align}
+Taking $m=-K$, a $Q$ extending $q$, and all caps one (allowed, since $b\le1=[x,y_z]\one$) gives $0<r(q)\le\alpha-K\beta$. Thus $\alpha\ge1/2$ and $K\beta\le1$.
+
+For each fixed $m$ choose caps in \eqref{eq:sep} tight at $p_{0,z}$ by Lemma~\ref{lem:cap}. Consequently, for every $\xi>0$ there is a single tuple $(p_{0,z},b_z)\in C_{m,z}$ such that
+\begin{equation}\label{eq:b}
+ \sum_z p_0(z)y(z)b_z(y_z)\ge r(y)-[p_1,y]m-\xi
+       \qquad(Q\in\Y).
+\end{equation}
+Indeed for each $Q$ the supremum over tuples bounds the right side without $\xi$. For a fixed tuple the expression is linear in $Q$, by the homogeneous extension of $b_z$. The strict versions with slack $\xi$ cover the compact $\Y$. Take a finite subcover and use finite minimax against the vertices of $\Y$ to mix those tuples. Convexity at each fixed $p_{0,z}$ gives \eqref{eq:b}. This argument allows unbounded negative answer coordinates across different tests.
+
+\paragraph{A common score for every split.}
+For all $q_0,q_1\in Y^+$ with $q_0+q_1=q$, put
+\[
+ D=\sum_z|p_0(z)q_0(z)-p_1(z)q_1(z)|=\E_\mu|F-G|,
+\]
+where $F,G,\mu$ are as in Lemma~\ref{lem:weak}, using $p=p_0+p_1$. We claim
+\begin{equation}\label{eq:split}
+ r(q_1)+KD\ge t(p_0)+e/3 .
+\end{equation}
+Under $\mu$ put $l=c/p$ on its support. Since $|l|\le1-F+KF$,
+\begin{align*}
+ |r(q_1)-\alpha r(q)|
+ &\le \E[(1+KF)|G-\beta|]\\
+ &\le (1+K\beta)\E|G-\beta|+K D/2 .
+\end{align*}
+For the last term apply Cauchy--Schwarz to $F-\beta$ and $|G-\beta|$. The sum of their second moments equals $\E(F-G)^2\le D$ by zero covariance. Also $|t(p_0)-\alpha t(p)|\le2\E|F-\beta|$ and $|\gamma-\beta|\le D$. It follows from \eqref{eq:r} and Lemma~\ref{lem:weak} that
+\[
+ r(q_1)+KD-t(p_0)
+ \ge \alpha e-4a_n+
+ \big(K/2-2-232\log(1/a_n)\big)D\ge e/3 .
+\]
+This proves \eqref{eq:split} with constants uniform in the number of words.
+
+The split set is a compact polytope. The score cube is compact and convex. Applying finite minimax to the bilinear part of \eqref{eq:split} produces one $m$ with
+\begin{equation}\label{eq:m}
+ [p_0,q_0]m+r(q_1)-[p_1,q_1]m\ge t(p_0)+e/3
+ \qquad(q_0+q_1=q).
+\end{equation}
+Indeed maximizing the two terms involving $m$ at a fixed split gives exactly $KD$. The separator is fixed before $m$ is chosen. Now apply \eqref{eq:b} to this very score, with the sets $C_{m,z}$ belonging to it and $\xi=e/24$.
+
+\paragraph{An affine answer.}
+For $P=P_0/\alpha$ the pending likelihood is $x=p_0/\alpha$. Define the linear forms on $Y^+$
+\[
+ A(y)=[x,y]m,\qquad B(y)=\big(r(y)-[p_1,y]m-\xi\,\mathrm{mass}(y)\big)/\alpha .
+\]
+There is an affine $b$ on $Y$ dominated by both with
+\[
+ b(q)=\min_{q_0+q_1=q}\big(A(q_0)+B(q_1)\big).
+\]
+This is finite linear programming duality. Write each summand of the split as a nonnegative combination of vertices of $Y$. The equality of their sum to $q$ has a free vector of dual multipliers. Its scalar product with $y$ is the required $b(y)$, bounded by both forms at every vertex. Feasibility and boundedness follow from compactness of the split and the vertex weights summing to one.
+
+By \eqref{eq:m}, $b(q)\ge t(x)+(e/3-\xi)/\alpha>t(x)+\delta$. The bound by $A$ gives \eqref{eq:score}, and the bound by $B$ together with \eqref{eq:b} gives \eqref{eq:move}. The certificates use only finitely many unavailable pairs. This contradicts Lemma~\ref{lem:avoid}, proving the separation lemma.
+\end{proof}
+
+\section{Transferring a win of II}\label{sec:upper}
+We turn the options into an admissible minimizing strategy. A position in this construction stores a history of the auxiliary game, including its current test $(q,g)$, but the actual pending likelihood $v$ of the minimizer may differ from $q$. At the root they agree. At later active positions we will have
+\begin{equation}\label{eq:near}
+ q=(1-\eta_n)v+\eta_n u,\qquad
+ \eta_n=e_n/(10K_n),
+\end{equation}
+where $u$ is the full-support likelihood of uniform choices in this block. In particular $\sum_z p(z)|q(z)-v(z)|\le2\eta_n$ for every $p$.
+
+\paragraph{Choosing the children.}
+For an answerable current test use the finite family of Lemma~\ref{lem:sep}. For each option $i$ and each $z$, set $v'=y_{i,z}$ and $k=k_{i,z}$. At the child use $q'=(1-\eta)v'+\eta u'$ with $\eta=\eta_{n+1}$, and define coordinatewise
+\[
+ q'(w)g'(w)=(1-\eta)v'(w)k(w)+\eta u'(w).
+\]
+This is a test, since $g'$ lies in $[-1,2]$ and $t'(x)=(1-\eta)[x,v']k+\eta\ge0$. This pair $(z,(q',g'))$ is available for the score $m_i$. Otherwise its assigned answer $(x,b)$ would belong to $C_{m_i,z}$, so
+\[
+ b(q')\le(1-\eta)[x,v']k+\eta=t'(x)
+\]
+by $b(u')\le1$, contradicting \eqref{eq:ans}. Fix for each such pair a legal proposal witnessing availability and the selected response of II. The proposals can differ for different pairs. Each retained transition will thus extend the same auxiliary history by one legal round of II's strategy with the prescribed score. Every choice here is made independently of the maximizing player's strategy.
+
+\paragraph{Playing the next block.}
+Use during $w$ the continuation of the mixture of the $Q_i$ with weights $\lambda_i$. Normalize by the sum of the weights when positive. Arbitrary play suffices on zero prefixes, including a zero total. The current block already has actual likelihood $v$. At the end of $w$, when $z$ is public, retain with probability $\min(1,\widehat q(z)/v(z))$ and, on retention, select $i$ proportionally to $\lambda_i Q_i(z,w)$. The posterior is available by perfect recall, just as in \eqref{eq:ret}. With a fixed arbitrary opposing $P$ the retained joint mass is
+\[
+ \lambda_i p(z)y_i(z)\min\{1,v(z)/\widehat q(z)\}
+      \,p_z(w)y_{i,z}(w),
+\]
+with zero terms when $\widehat q(z)=0$. Thus the new pending likelihoods are $p_z,v'$ as required by \eqref{eq:near}. Use the chosen auxiliary transition for $i,z$. Record score $m_i(z)$. On failure use arbitrary future play and set this and all subsequent scores to one. If the current test has no answer, use the latter convention immediately. In that case $1<t(p)+\delta$ for every $p$, since $b\equiv1$ would otherwise give an answer.
+
+\paragraph{Conditional estimates.}
+Use the same disclosure filtration as before, now on the minimizer's construction. At an active node let $T_n=t(p)$ for the opposing conditional likelihood $p$. At an inactive node put $T_n=1$. A newly reached answerless test still begins its step with $T_n=t(p)$. It sets $M_n=T_{n+1}=1$ and then remains inactive. Write $M_n$ for the recorded score. For $T_{n+1}$, discarding excess option mass cannot increase the total unnormalized cap because all expected caps are nonnegative. The perturbation of the next test adds at most $\eta_{n+1}$ on retained mass. Failed actual mass costs at most $\sum_z p(z)(v(z)-\widehat q(z))^+$. For the score, excess option mass may have score as low as $-K_n$, and failed actual mass receives one. Hence the combined cost is at most $K_n\sum_z p(z)|v(z)-\widehat q(z)|$. From \eqref{eq:dual1}--\eqref{eq:near},
+\begin{align*}
+ \E[T_{n+1}\mid\mathcal F_n]&\le T_n+e_n+2\eta_n+\eta_{n+1}\le T_n+2e_n,\\
+ \E[M_n\mid\mathcal F_n]&\le T_n+e_n+2K_n\eta_n\le T_n+2e_n .
+\end{align*}
+They also hold at answerless or inactive nodes. The process $T_n+\sum_{k\ge n}2e_k$ is a bounded supermartingale. Thus $T_n\to T_\infty$ almost surely and $\E T_\infty\le c+\sum_n2e_n<c+\rho$.
+
+On survival the consecutive proposals and responses are a run won by II, so $f$ is bounded by the limsup of the recorded averages. After termination this bound follows from $f\le1$. Equation~\eqref{eq:slln} and convergence of $T_n$ give $f\le T_\infty$ almost surely. We conclude that one admissible strategy $y$ satisfies
+\begin{equation}\label{eq:blockupper}
+   \sup_x \E_{x,y} f\le c+\rho .
+\end{equation}
+
+\paragraph{Information and randomization.}
+In both transfers the filtration records each resolved index even if different indices specify the same auxiliary history. A draw at a cut can be made at the player's next turn before acting, using the remembered data from the cut. The auxiliary history is a private computation by the side implementing its guarantee. The other side never reports a prescription, a block or a score. At each reached node only finitely many continuations are used. No distribution over uncountably many proposals is needed. The calculations condition on the disclosed prefix and resolved labels, not the full private memory of the implementing side. At the next step the rule uses only the new node and the original cells, with fresh independent draws. This is why conditioning on the selected label changes the pending likelihood to the stated conditional product without further restrictions. Sampling a private random tape for the whole procedure defines a mixture of pure original strategies. At each original cell condition that tape on the remembered earlier choices at the remembered cells. The external player's probability of the same path factors out, so these kernels are independent of the external strategy. For each finite path their product matches its probability under the private procedure. Equality of the Borel laws follows from equality on cylinders.
+
+\section{Conclusions for two-player zero-sum games}\label{sec:zerosum}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+If the lower value $l$ were below the upper value $u$, choose $l<c<u$ and $0<\rho<\min(1/4,u-c)$. A win of I contradicts \eqref{eq:lower} together with $l<c$, and a win of II contradicts \eqref{eq:blockupper} together with $c+\rho<u$. Determinacy of the auxiliary game excludes this alternative. In the simultaneous case order each pair of moves and keep the second mover uninformed of the first current move. The original cells and behavioral strategies correspond exactly, the coding of plays is continuous in both directions, and perfect recall and eventual separation persist. The proof uses only finiteness at each date and so accommodates the two different action sets.
+
+The same applies to any fixed schedule with finite alphabets varying with the date: at an inactive date give the player a single dummy action and the cell determined by that player's most recent observation and own later move. Recall is unchanged, and two records separated at all late active dates are then separated at all late dates. Thus Theorem~\ref{main} follows in the stated generality.
+\end{proof}
+
+\begin{corollary}[Rolling observation with a fixed delay]\label{cor:delay}
+For binary alternating actions, every fixed finite rolling delay and every Borel $f$ with range in $\{0,1/2,1\}$, the minimax gap is zero.
+\end{corollary}
+\begin{proof}
+The first differing bit of two plays is remembered by its owner and is known to the other player after the prescribed lag. At all subsequent decisions the two plays are separated. Theorem~\ref{th:main} applies, including when a lag convention adds one date before the first observation.
+\end{proof}
+
+\paragraph{Two examples with a fixed lag.}
+Two players alternate and choose bits. The bit chosen at date $j$ is known to the opponent at a decision date $k$ exactly when $k-j\ge D$.
+
+\emph{A recursive game with value $1/3$.} For $D\ge4$, in each group of four moves read each player's two bits as a number $x$ or $y$ in $\{0,1,2,3\}$. A tie continues. At the first nonzero residue of $x-y$ modulo four, pay one for residue three and zero otherwise. Pay $1/2$ for perpetual ties. If either side uses fresh fair bits, then conditional on the entire preceding record the residue is uniform against every opposing strategy, because the opponent cannot observe any of those new bits during the group. Pricing a tie at $v$ gives $(1+v)/4=v$ at $v=1/3$. This makes the price, held fixed after settlement, a bounded martingale. The probability of $n$ consecutive ties is $4^{-n}$, so the limit is the payoff almost surely.
+
+\emph{A frequency game with value $1/2$.} For $D\ge2$ let $R_n$ be the fraction of matching pairs among the first $n$ consecutive pairs of moves. Pay one if $\liminf R_n>1/2$, zero if $\limsup R_n<1/2$, and $1/2$ otherwise. If either side uses fresh fair bits, the centered match indicators have conditional mean zero and conditional second moment $1/4$ given the past pairs. The argument of \eqref{eq:slln} gives $R_n\to1/2$ almost surely against any opposing strategy.
+
+\paragraph{Where failure becomes possible.}
+Within the two-player zero-sum assumptions of the theorem, no change of the delay schedule, deterministic partial signals or the finite payoff range creates a gap while recall and eventual separation persist. Dropping eventual separation alone suffices for a gap. To see this, keep binary moves and let each player see only own actions. Let $N_i$ be the index of player $i$'s first one among their own moves, with $\infty$ if none. Pay one if $N_1<\infty$ and either $N_2=\infty$ or $N_1>N_2$. Pay zero otherwise. This is Borel. Against any first-player law a sufficiently large finite $N_2$ makes the probability of a larger finite $N_1$ arbitrarily small. Against any second-player law a sufficiently large finite $N_1$ wins except on an arbitrarily small finite tail. Thus the lower value is zero and the upper value is one. A third level can be inserted by paying $1/2$ at finite ties, with the same limits. This example only demonstrates what can happen outside eventual perfect monitoring.
+
+\partheading{Part III. Results for several players and the remaining question}
+All results in this part use independent behavioral strategies. Regularity of the payoffs, conditions on disclosure and other extra hypotheses are stated with each result.
+\section{Consequences for equilibrium}\label{sec:conseq}
+An $\eps$-equilibrium has $R_i(\sigma_{-i})-\E_\sigma u_i\le\eps$ for every $i$. The general difficulty is the difference between $R_i$ and the prefix benchmark.
+
+\begin{corollary}[Equilibrium when best-response values are continuous]\label{continuous}
+If every best-response value $R_i$ is continuous in the product topology on the space of full-support behavioral opponents, an $\eps$-equilibrium exists for every $\eps>0$.
+\end{corollary}
+\begin{proof}
+Mix each opponent's row with the uniform distribution at a positive rate depending on player and date, summing over players and dates to less than $\eta$. The resulting continuous map into full-support profiles changes $R_i$ by at most $\eta$ by the coupling above. Thus $R_i$ is a uniform limit of continuous functions on the whole space. By compactness, all pairs agreeing through a sufficiently long finite prefix have values within $\eta$. Hence $B_i^N\ge R_i-\eta$ uniformly for large $N$. Apply Theorem~\ref{joint} with tolerance $\eta<\eps/2$.
+\end{proof}
+
+\begin{corollary}[Equilibrium with one exceptional payoff or a continuous sum]\label{sum}
+An $\eps$-equilibrium exists for every $\eps>0$ if all payoffs except one are continuous. The same holds when $u_1+u_2$ and all $u_j$ for $j\ge3$ are continuous.
+\end{corollary}
+\begin{proof}
+Take $0<\theta<\eps/6$. Approximate each continuous quantity within $\theta$ by a function of the first $N$ dates. For the two-player sum use such a function $C$ and replace $u_2$ by $C-u_1$. For each individually continuous player outside the exceptional pair, replace its payoff by its prefix approximation and fix its actions after date $N-1$ to a singleton. Keep all observation dates. Restricting the original partitions preserves recall and eventual separation. Apply Theorem~\ref{joint} with tolerance $\theta$ to the modified payoffs, rescaling bounded ranges as necessary. Write $(x,y,z)$ for the resulting profile, with $z$ the players outside the pair. Use primes for quantities in this game.
+
+Choose $\hat y,\hat x$ agreeing with $y,x$ respectively for the first $N$ dates and satisfying
+\[
+ R'_1(\hat y,z)\le B_1^{\prime N}(y,z)+\theta,\qquad
+ R'_2(\hat x,z)\le B_2^{\prime N}(x,z)+\theta .
+\]
+This is possible separately because $z$ has no free continuation. At the new profile $(\hat x,\hat y,z)$ the sum of the two best-response payoffs is at most $\E_{x,y,z} C+4\theta$. Their sum of actual payoffs is exactly $\E_{x,y,z} C$, since the prefix law is unchanged. The two nonnegative regrets therefore sum to at most $4\theta$. All other players' modified payoffs and best-response values depend only on the preserved prefix tables, so their regrets are at most $\theta$ even with all later actions restored.
+
+With just one exceptional player, fix the tails of all the others in the same way. That player's prefix benchmark already equals the best-response value, so no replacement of continuations is needed. In either case, retain the fixed actions at every later cell of each restricted player and extend the other prescriptions arbitrarily at cells absent from the restriction. Only restricted players can leave the restricted tree unilaterally. Returning to the original utilities adds at most $2\theta$ to each regret.
+\end{proof}
+
+\paragraph{Why a further step is necessary.}
+In a public two-player game pay player 1 one if they choose right initially and player 2 plays one infinitely often, and zero otherwise. Pay player 2 zero. Every finite-prefix benchmark for player 1 is zero since the second player can eventually play zero forever. Against a second player who always plays one, a fair initial choice satisfies all the benchmarks and leaves regret $1/2$. This example refutes the implication from the inequalities alone to equilibrium. The game itself has equilibria.
+
+\section{Regularity against independent opponents}\label{reg}
+Let $W$ be a Borel event. For $N\ge0$ and prescribed opponents' tables $q$ at dates $t<N$ let $U_i(W)=\inf_{y:\,y_{<N}=q}\sup_x\Pr_{x,y}(W)$. For $N=0$ nothing is prescribed, and this is the unrestricted case.
+
+The next theorem extends Theorem~3.1 of \citet{reg} from perfect monitoring to eventual perfect monitoring, for finite action sets, and adds fixed initial restrictions. That work credits the two-player case to \citet{martin1998} and \citet{maitra}.
+
+\begin{theorem}[Inner and outer regularity for Borel events]\label{event}
+With the same initial restrictions in each term,
+\[
+ \sup_{K\subseteq W,\ K\ {\rm compact}} U_i(K)
+       = U_i(W) =
+ \inf_{O\supseteq W,\ O\ {\rm open}} U_i(O).
+\]
+\end{theorem}
+\begin{proof}
+First, on the sequential tree of Lemma~\ref{pure}, take an event $A$ of value $v$. For any rational $0<d<v$ the proposer for $\one_A$ must win at $d$ by the challenger bound in that lemma. Use the resulting pure Max strategy. For $0<a<d$, the branches consistent with that strategy whose labels stay at least $a$ forever form a compact set $K'$ contained in $A$. Consistency and label conditions are closed since each violation is finite. Stop the submartingale on its first drop below $a$ or at depth $n$. Since $d\le a+\Pr\{\text{no drop through depth }n\}$, Max secures at least $d-a$ on $K'$. This can approach $v$. For $v=0$ the empty set suffices. In the very same sequential game, exchange the roles and use $\one_{A^c}$. Its value is $1-v$, so Min can likewise secure a compact $J'\subseteq A^c$ with probability arbitrarily close to $1-v$.
+
+Now take the declaration game constructed in the proof of Lemma~\ref{response}, with the given initial tables fixed and later meshes summing to less than $\eta$. Set $A=\pi^{-1}(W)$. Its value $v$ satisfies $U_i(W)\le v\le U_i(W)+\eta$ by the value identity and rounding. Use the preceding compact sets within $\eta$ of their respective values. The compact set $K=\pi(K')$ lies in $W$. Against every fixed net tuple, the Max strategy for $K'$ implements a response reaching $K$ with probability at least $v-\eta$. Rounding any allowed opponents and using that response against the actual opponents gives $U_i(K)\ge v-2\eta$.
+
+Conversely, fix the pure Min strategy securing $J'$ and implement it as independent opponents. Every pure physical response is available in the declaration game. Hence $\pi(J')\subseteq W^c$ has probability at least $1-v-\eta$ against every response, extending to behavioral responses by integration. Its complement $O$ is open, contains $W$ and satisfies $U_i(O)\le v+\eta$. Let $\eta$ tend to zero and use monotonicity.
+\end{proof}
+
+The next corollary is the statement of Theorem~4.1 of \citet{reg} under eventual perfect monitoring, for Borel sets. Our proof is different; it uses Theorem~\ref{joint}.
+
+\begin{corollary}[Events with large minmax probabilities intersect]\label{cor:intersectmulti}
+With $N=0$ and $r$ players, $\sum_i U_i(W_i)>r-1$ implies $\bigcap_i W_i\ne\varnothing$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{joint} at $N=0$ to the indicator payoffs with sufficiently small tolerance. Under the resulting profile the sum of the complement probabilities is less than one.
+\end{proof}
+
+\paragraph{The boundary of regularity.}
+Regularity for winning events does not give approximation from below for arbitrary payoffs. That upper semicontinuous functions do not suffice to approximate general payoffs is noted by \citet[Section~6]{shmaya}, with reference to \citet[Remark~(c)]{martin1998}; \citet[Section~7]{reg} give a related example. Consider simultaneous public rounds. Max plays a bit. Min waits or quits and guesses the current bit. A first quit pays one for a match and zero otherwise, and perpetual waiting pays $1/2$. Fresh fair bits by Max and a fair immediate guess by Min give value $1/2$. For any upper semicontinuous minorant $g$, all plays with a sufficiently late first quit have $g\le1/2+\eta$ by compactness of the perpetual-waiting set. A late fair guess therefore bounds its expected payment by $1/4+\eta/2$. The upper semicontinuous minorant $\frac12\one_{\{f\ge1/2\}}$ has value $1/4$, by the same fair strategies. The gap between $1/2$ and $1/4$ explains why the proof of Theorem~\ref{main} works directly with $f$.
+
+\section{Tail payoffs with predetermined releases}\label{sec:rollingtail}
+A tail payoff is unchanged by finitely many changes of action profiles. It may depend on the calendar. A predetermined release schedule specifies, for each action and each of its owner's opponents, a finite later date by which that opponent sees the action. Here we take the actual release dates to be fixed in advance, with no other information besides the player's own past actions and the released data.
+
+We also allow partial releases of individual actions. More precisely, at date $t$ player $j$ remembers all own past actions and all signals received so far. For each $k\ne j$ and $d<t$ the new signal about $a_{k,d}$ is
+\[
+             \phi_{j,k,d,t}(a_{k,d}),
+\]
+where the maps are fixed in advance and may be constant. The information cells are generated by these data. For each distinct observer and sender and each action date, the accumulated signals about $a_{k,d}$ eventually distinguish all its possible values. In particular one can substitute a prescribed value for one action in someone's observations and leave all signals about other actions unchanged.
+
+For perfect monitoring the next result is due to \citet{pnas} and \citet[Theorem~4.3 and Corollary~6.8]{reg}; see also \citet{fleschsolan}. The outline of our proof is theirs: the sets of nearly individually rational plays have minmax probability one, they intersect, one play in the intersection is followed, and the first deviator is punished. What is added here is observation with predetermined delayed releases and the preparation period in the proof.
+
+\begin{theorem}[Equilibrium for tail payoffs with predetermined releases]\label{th:rollingtail}
+For any such release schedule and bounded Borel tail payoffs, there is a Nash $\eps$-equilibrium in independent behavioral strategies for every $\eps>0$. Here the regret is measured from the start of play, as in Section~\ref{sec:conseq}; no optimality is claimed after histories of probability zero. The prescribed play can be deterministic. Delays can be unbounded and asymmetric.
+\end{theorem}
+
+\begin{proof}
+Normalize the payoffs into $[0,1]$ and scale the tolerance accordingly. Fix a player $i$ and a default action for that player at each date. Choose deterministic dates $t_j<s_j<t_{j+1}$ so that every player knows the full prefix before $t_j$ at each of their active dates from $s_j$ on. These dates exist because only finitely many earlier actions and observers are involved at each step.
+
+\paragraph{A game with a preparation period.}
+Start a fresh game at $t_j$ on the original calendar. Delete all signals about actions before $t_j$. In the dates $t_j,\ldots,s_j-1$ player $i$ must use the default action. The opponents can play freely from $t_j$, with independent behavioral randomization. From $s_j$ onward everyone can play freely. All observations about actions taken from $t_j$ onward are made according to the original schedule, including signals received in or after the preparation period about actions taken during it. Fill the prefix before $t_j$ arbitrarily for payoff evaluation, which is immaterial by tail invariance.
+
+Let $v_i(j)$ be the infimum over independent opponents in this fresh game of the supremum of $i$'s expected payoff over admissible responses. Put $v_i=\liminf_j v_i(j)$. The preparation period allows the opponents to generate private information, including information shared among some of them and disclosed to others later.
+
+\paragraph{Responding against fixed opponents.}
+Fix any original behavioral strategies of the opponents and $\eta>0$. At any positive-probability private history of $i$ under any past strategy, there is a continuation response of conditional expected payoff at least $v_i-\eta$. Choose $j$ so late that $t_j$ is after that history and $v_i(j)\ge v_i-\eta/2$. Use the default action until $s_j$.
+
+To verify the claim, condition on each possible full prefix $h$ before $t_j$. With $h$ fixed, the opponents from $t_j$ on induce independent strategies of the fresh game. Insert their earlier actions and signals and all subsequent signals about $h$ into their original rules as constants at the appropriate dates. The resulting strategies operate on precisely the fresh observations. From $t_j$ to $s_j-1$ the actual player $i$ is using the required default. By $s_j$ that player knows $h$ and can follow a fresh response within $\eta/2$ of the supremum for these opponents. Choose one response for each $h$ and use its prescriptions on the actual signals about play from $t_j$ onward. No choice before $s_j$ requires knowing $h$. Conditional on $h$, the law from $t_j$ is exactly the fresh law, averaging over all preparation records. In particular we do not condition the fresh value on the signals received during preparation. Averaging over $h$ proves the conditional bound at the starting private history.
+
+\paragraph{An almost sure threshold.}
+We show $U_i(W_i)=1$ for $W_i=\{u_i\ge v_i-2\eta\}$. Against the fixed opponents, start a response yielding at least $v_i-\eta$. At a later private history where continuing the current response gives conditional expected payoff strictly below $v_i-2\eta$, switch to a response giving at least $v_i-\eta$ there. The preceding argument applies after each switch. There are only countably many private histories, and the switching decisions can be made from them.
+
+Let $\pi_k$ permit at most $k$ switches. Couple $\pi_k$ and $\pi_{k+1}$ through the prospective $(k+1)$st switch. They agree forever if it never occurs. Otherwise the conditional improvement there is at least $\eta$. Hence, writing $\sigma_{-i}$ for the fixed opponents,
+\[
+ \E_{\pi_{k+1},\sigma_{-i}}u_i-\E_{\pi_k,\sigma_{-i}}u_i
+ \ge \eta\,\Pr\{\text{switch }k+1\text{ occurs}\},
+\]
+where the probability also equals that for the unrestricted switching policy. Telescoping shows that the expected number of switches is finite. Under $\pi_k$ the conditional expectations of $u_i$ in the player's private filtration converge almost surely to $u_i$, since eventual disclosure makes the play measurable in the limiting information. On paths with exactly $k$ switches in the unrestricted policy, its coupling with $\pi_k$ is permanent and the conditional expectations under $\pi_k$ never fall below the threshold after the last switch. The same holds from the start for zero switches. Take the union over $k$. This proves the almost sure bound for a response to each fixed profile of opponents.
+
+\paragraph{Implementation and punishment.}
+By Corollary~\ref{cor:intersectmulti} choose a deterministic play in every $W_i$. Prescribe it until a discrepancy is publicly confirmed. At each date inspect only the longest initial segment that, by the schedule, every player is guaranteed to know at each of their active dates from that date on. Identify the first discrepancy in that segment, breaking simultaneous ties by a fixed ordering of players. Under any unilateral deviation which changes the play this rule detects and names the deviator at a finite date. The date and name are common information.
+
+If $i$ is named, take the first $t_j$ strictly after detection with $v_i(j)\le v_i+\eta$. The opponents use fixed intervening actions and then implement independent fresh strategies limiting every response to $v_i(j)+\eta$. They ignore signals about actions before $t_j$. In all their observations about $i$'s actions during preparation, including later releases of those actions, they substitute the signals for the default action. They use the actual signals about every other action from $t_j$ onward. These instructions use only their own information.
+
+To check this punishment, condition on any full prefix before the chosen $t_j$ consistent with this detection. The opponents' fresh draws are independent of the prefix. In the fresh game player $i$ can privately simulate the actual deviation during preparation. On each such date the simulated player uses the fixed earlier prefix data, the simulated own choices and the actual fresh signals about the opponents. Those signals are unaffected by replacing $i$'s preparation actions with defaults. The opponents in the original punishment are using exactly the observations they would have received under those defaults. From $s_j$ onward the fresh response takes the actions of the simulated deviator, remembering the simulated preparation choices. Its private randomization can be converted to a behavioral response by perfect recall. Thus the actions from $s_j$ on have the same law in the two experiments. All differences before $s_j$ are immaterial to $u_i$. The conditional deviation payoff is therefore at most $v_i+2\eta$.
+
+If there is no detection, the play is precisely the prescribed one. Averaging over detection histories and that remaining event, every unilateral gain is at most $4\eta$. Choose $4\eta\le\eps$.
+\end{proof}
+
+The regularity theorem allows arbitrary deterministic eventual monitoring. The tail argument uses the extra ability to discard signals about an earlier prefix and to replace one player's preparation actions in the opponents' observations. A general private partition need not allow those operations.
+
+\paragraph{A limit of the deterministic play conclusion.}
+Let two players choose bits simultaneously. Reveal the initial pair publicly at date one. At odd dates $2k-1$, $k\ge1$, player 1 supplies a bit and at $2k$ player 2 guesses it. If the initial bits match, release the bit at $2k$ before the guess. Otherwise release it at $2k+1$. All other actions are revealed at the next date. Pay player 2 one if the liminf fraction of correct guesses exceeds $3/4$ and zero otherwise. Pay player 1 the complement. These are Borel tail payoffs, and the history-dependent delay is at most two.
+
+In the matching regime player 2 can win surely by copying. In the other regime player 1 can win almost surely with independent fair bits. The centered correct-guess indicators are bounded martingale differences across pairs of dates, so the fraction tends to $1/2$ by martingale convergence applied to the series of centered indicators divided by their pair indices, followed by Kronecker's lemma. Against an almost surely deterministic prescribed record the losing player can choose the initial bit to select the favorable regime and secure one. Thus no deterministic record gives an $\eps$-equilibrium for $\eps<1$. Independent fair initial bits followed by the indicated winning policies give an exact mixed equilibrium. The example concerns deterministic prescribed play only.
+
+\begin{corollary}[Payoffs depending on an initial record and the tail]\label{cor:osc}
+Under the release condition of Theorem~\ref{th:rollingtail}, a Nash $\eps$-equilibrium in independent behavioral strategies exists for bounded Borel payoffs $u_i$ and every $\eps>0$, with possibly mixed initial play, if for each player $i$
+\[
+ \lim_{T\to\infty}
+ \sup\{|u_i(\omega)-u_i(\omega')|:
+ \ \omega_{<T}=\omega'_{<T},\
+ \omega_t=\omega'_t\text{ for all sufficiently large }t\}=0.
+\]
+This includes sums of continuous and Borel tail payoffs and arbitrary bounded Borel tail criteria selected by a finite initial record.
+\end{corollary}
+\begin{proof}
+Choose $T$ making all the suprema less than $\theta$. Choose $L>T$ such that every player knows the prefix through $T-1$ at each of their active dates from $L$ on. For every possible such prefix $h$, fix any intervening record from $T$ to $L-1$. On suffixes starting at $L$ use $u_i$ evaluated with $h$ and this fixed intervening record. Its oscillation within each eventual-equality class is at most $\theta$. Replace the suffix function by the supremum over all finite alterations of the suffix. This is Borel since the supremum is over countably many prefix replacements, and it is tail invariant. Its difference from the original payoff for any intervening record and that suffix is at most $\theta$, by the same oscillation bound.
+
+For each $h$ choose a $\theta$-equilibrium of this tail game, starting the calendar at $L$ and ignoring all data from before $L$. The release condition persists on restriction. Use its payoff vector for the modified tail payoffs as terminal payment in the finite game through $T-1$. Take a finite Nash equilibrium there, play fixed intervening actions and then use the selected profile. Conditional on any full past through $L-1$, all later signals about this past are constants. The complying players ignore them and use fresh draws. A deviator with additional past information therefore earns at most the terminal payment plus $2\theta$, by conditioning on that past. Compliance earns at least the terminal payment minus $\theta$. The finite-game inequalities give regret at most $3\theta$. Choose $3\theta<\eps$.
+\end{proof}
+
+\section{A sufficient condition using continuation probabilities}\label{sec:reset}
+The regularity result of Section~\ref{reg} also gives a criterion for private signals that may depend on the entire history. Normalize payoffs to $[0,1]$. For a finite prefix $h$ write $U_i^h(W)$ for the minmax probability in the continuation with that prefix fixed and known, using the original partitions restricted to extensions of $h$. Write $W_i(s)=\{u_i\ge s\}$ and put
+\[
+ r_i=\sup\{s\in[0,1]:U_i(W_i(s))=1\}.
+\]
+
+The proof of the next proposition follows the same outline as that of Theorem~\ref{th:rollingtail}, due to \citet{pnas} and \citet{reg}, with a different hypothesis.
+
+\begin{proposition}[A sufficient condition on continuation probabilities]\label{prop:reset}
+Suppose that for each $i$ and each $s>r_i$ there are $D<\infty$, $M<\infty$, $\kappa>0$ and arbitrarily late dates $t$ such that
+\begin{enumerate}
+\item everyone knows the prefix through $t-1$ by the beginning of date $t+D$, and there are at most $M$ sequences of action profiles on the dates $t,\ldots,t+D-1$,
+\item every prefix $h$ of length $t$ satisfies $U_i^h(W_i(s))\le1-\kappa$.
+\end{enumerate}
+Then there is an $\eps$-Nash equilibrium with deterministic prescribed play for every $\eps>0$.
+\end{proposition}
+\begin{proof}
+Choose $\theta>0$. By Corollary~\ref{cor:intersectmulti} some path gives all players at least $r_i-\theta$, since each such threshold event has minmax probability one. Prescribe that path until the first publicly confirmed discrepancy, using the guaranteed common prefix of length $\rho(t)$ from Section~\ref{decl}. Identify the first deviator by the earliest discrepancy, breaking simultaneous ties in a fixed order.
+
+After detection of $i$ let $s=r_i+\theta$. If $s>1$ the required bound is automatic. Otherwise we show that the others can make $W_i(s)$ have probability zero. Call a date $t$ eligible if the two conditions of the proposition hold at $t$ for this $i$ and $s$. At a later eligible $t$ and for each possible $h$ of length $t$, Theorem~\ref{event} applied with $h$ fixed gives an open superset $O_h$ of the winning suffixes and independent opponents' strategies making its probability at most $1-\kappa/2$ against every response. The condition on $h$ is a mathematical restriction for this comparison. The players need not yet know $h$.
+
+For the next $D$ dates let the opponents randomize independently and uniformly. Then they know $h$ and can use the chosen strategies for $h$ at their actual continuation cells. Until a new trial is called, consider these strategies as running forever. Conditional on the full prefix $h$, this law dominates $b=1/M$
+times the comparison law for that same response. Indeed the product of the uniform action probabilities in the first $D$ periods is at least $b$ times any such product, and later both prescriptions agree at every extension. This inequality on cylinders extends to all Borel events. A deviator's retained information before $t$ is fixed on conditioning on $h$, and the argument works for every continuation strategy. Thus the probability of missing $O_h$ is at least $b\kappa/2$.
+
+Call for a new trial only when, at or after $t+D$, some guaranteed common prefix certifies membership in $O_h$. Wait until a strictly later eligible date, choosing fixed intervening actions. Detection of an open set occurs at finite time on every member by eventual disclosure. Up to the first certification the actual prescription agrees with the one for which the bound was proved. The dates for trials are determined by publicly certified prefixes. Consequently the conditional probability of another trial is at most $1-b\kappa/2$ at each trial. By iteration, infinitely many trials have probability zero. Membership in $W_i(s)$ would force infinitely many trials, proving the claim. This punishment is implemented with independent actions and uses the same finite-prefix certificates for all punishers.
+
+On any unilateral deviation that changes the record, detection eventually identifies the deviator. Conditional on any such detection the resulting payoff is at most $r_i+\theta$ almost surely. The unchanged record gives the prescribed payoff. The regret is at most $2\theta$, and $\theta$ is arbitrary.
+\end{proof}
+
+The prescribed play is deterministic while nobody deviates; the punishments randomize. The bound $M$ on the number of sequences of action profiles is automatic when the action sets are bounded uniformly over dates.
+
+\paragraph{The bound on the number of action profiles cannot be dropped.}
+Let two players move simultaneously at every date, and let every action of date $d$ be seen by the other player at the beginning of date $d+2$. Player $i$'s action at date $d$ contains a number $m^i_d\in\{1,\ldots,2^{d+4}\}$ and, for $d\ge1$, a guess of the other player's number of date $d-1$. At date $0$ it also contains a bit $x_i$. Let $W_1$ be the event that $x_1=x_2$ and player 2 never guesses correctly, let $W_2$ be the event that $x_1\ne x_2$ and player 1 never guesses correctly, and let $u_i=\one_{W_i}$. A fair opposing bit gives $U_i(W_i)\le1/2$, so $r_i=0$. The first condition holds with $D=1$ except for the bound $M$. The second holds with $\kappa=1$ at every $t\ge1$, because with $h$ fixed and known the opponent guesses $m^i_{t-1}$ correctly at date $t$. But $W_1$ and $W_2$ are disjoint, so on every deterministic play some player gets zero. Against any strategy of the opponent this player can secure at least $\frac12\bigl(1-\sum_{d\ge0}2^{-(d+4)}\bigr)=\frac7{16}$ by the better of the two bits and independent uniform numbers, since each guess is made before the number is seen. So with deterministic prescribed play the regret of some player is at least $7/16$.
+
+\paragraph{Where the hypothesis holds.}
+The hypothesis holds for Borel tail payoffs when all past actions are observed. Take $D=0$, so that $M=1$ suffices. For a tail event $W$ and a prefix $h$, both sides can play arbitrarily up to the length of $h$, so $U_i^h(W)=U_i(W)$, and $U_i(W_i(s))<1$ for $s>r_i$. It also holds for some payoffs that are neither tail nor covered by Corollaries~\ref{sum} and~\ref{cor:osc}. Let two players choose bits at every date and see all actions after a fixed lag. Pay player $i$ one if $i$ plays one infinitely often and the opponent never plays one at an even date, and zero otherwise. After every prefix the opponent can play one at a later even date, so $U_i^h(W_i(s))=0$ for all $s>0$, and $r_i=0$.
+
+\paragraph{What the hypothesis excludes.}
+The proposition imposes no tail condition. Its uniform gap is substantive. An early action can permanently settle the payoff of a player at one, even if that player cannot force a high payoff from the root. Prefixes after such an action have continuation probability one.
+
+\section{A binary reduction for the remaining equilibrium problem}\label{sec:binary}
+The alphabet in the multiplayer question can be reduced without introducing a device for common randomization. Here the information partitions must still be allowed to vary with the original game. By the general existence assertion for $r$ players we mean that every game of Section~\ref{sec:model} with $r$ players and bounded Borel payoffs has an $\eps$-equilibrium in independent behavioral strategies for every $\eps>0$. Binary actions means at most two actions at every date.
+
+\begin{proposition}[Reduction to binary actions and finitely many payoff values]\label{prop:binary}
+For every fixed number $r$ of players, the general existence assertion is equivalent to its restriction to binary actions and finite-range Borel payoffs. With original payoffs in $[0,1]$ on a finite grid, the construction below transfers a $\delta$-equilibrium for the binary game to a $2(r+1)\delta$-equilibrium of the original game. If the original payoffs are indicators, the binary payoffs belong to $\{0,1/2,1\}$.
+\end{proposition}
+\begin{proof}
+For each date $t$ choose a word length $k_t\ge1$ and, for every player active at $t$, an injective encoding of that player's actions at $t$ into binary words of length $k_t$. Simulate date $t$ by $k_t$ simultaneous bit dates, at which the inactive players keep their dummy action. At the first date of each word players receive their original signals on the previously decoded history. Within a word they see their own earlier bits and have no further observations. Retain all previous signals and own bits. After an invalid word, use a fixed default action in decoding. On a deterministic schedule disclose to each player, at the first bit date of that player's sufficiently late words, the old raw words of all players. Choose each date so that by then the corresponding decoded actions would already be known to everyone by the original partitions, using the deadlines $D_m$ of Section~\ref{decl}. On valid histories this adds no information. This specification gives deterministic partitions with perfect recall and eventual separation even for two distinct invalid encodings of the same default action.
+
+On valid infinite records pay $(1+u_i)/2$. At the first invalid stage pay zero to each player whose word there is invalid and one to all others. These payoffs are Borel. Consider any $\delta$-equilibrium of the coded game. A player can privately sample a whole proposed word at its start since no new external signal arrives inside it. Replace the first proposed invalid word by a valid one and stay valid forever. This operation is admissible by recall. Coupling up to that proposed word shows a gain of at least $1/2$ whenever the player is among the first invalid senders, including a simultaneous tie. Earlier invalidity by someone else leaves the payoff unchanged. Consequently the probability of any invalidity is at most $2r\delta$.
+
+Apply this correction independently to all players. On valid histories their observations can be simulated from the original cells, since all words are uniquely encoded and old raw disclosures are redundant. This gives an original profile. Denote its expected payoff to $i$ in the transformed scale by $V_i$ and the uncorrected binary payoff by $B_i$. Coupling to first invalidity gives $V_i\ge B_i-r\delta$. Indeed every fully corrected payoff is at least $1/2$, so the possible drop on invalidity is at most $1/2$. Every original deviation can be played by a valid encoder against the uncorrected binary opponents. Up to their first invalid word these opponents coincide with their corrected versions under the same draws. If any of them becomes invalid the valid deviator receives one, an upper bound on the transformed payoff against the corrected opponents. Thus the transformed deviation payoff against corrected opponents is at most $B_i+\delta$. Returning to original units gives the regret bound $2(r+1)\delta$. Finally rounding arbitrary normalized Borel payoffs to a finite grid of mesh $\gamma$ changes each regret by at most $2\gamma$. Let the mesh and $\delta$ decrease to zero. The converse follows by inclusion.
+\end{proof}
+
+If the infimum of the maximal regret in the original game is $d>0$ and $2\gamma<d$, then in the coded game it is at least $(d-2\gamma)/(2(r+1))$. This reduces the alphabet only. It leaves general private partitions and does not give a rolling-delay reduction.
+
+\section{Scope and dependencies of the proofs}\label{sec:scope}
+\paragraph{Limits of the determinacy theorem.}
+Theorem~\ref{main} is proved for deterministic eventual perfect monitoring. It does not cover eventual monitoring of the outcome alone. \citet[Section~6]{shmaya} remarks that a game with a general payoff and eventual monitoring of the payoff alone need not be determined. Nor does the theorem cover general stochastic eventual perfect monitoring, in which the players learn the play only asymptotically, or unbounded payoffs.
+
+\paragraph{The equilibrium conclusions.}
+For a game of Section~\ref{sec:model} write $\mathcal R_i(\sigma)$ for
+$\sup_{\tau_i}\E_{(\tau_i,\sigma_{-i})}u_i-\E_\sigma u_i$, with the supremum over all admissible behavioral deviations. The unrestricted question asks whether $\inf_\sigma\max_i\mathcal R_i(\sigma)=0$. It remains open under eventual perfect monitoring. For perfect monitoring, \citet{yin}, a preprint, states a general existence result, which we have not checked. The preceding arguments give the following boundaries.
+
+\begin{itemize}
+\item In two-player zero-sum games, independent $\eps/2$-security strategies from Theorem~\ref{main} give regret at most $\eps$. Conversely, at any profile the best-response spread in a zero-sum game is the sum of the two regrets, and dominates the minimax gap.
+\item Corollary~\ref{sum} gives independent equilibria up to any positive tolerance under the stated continuity restrictions, for arbitrary deterministic eventual monitoring.
+\item Theorem~\ref{event} gives inner and outer regularity for event probabilities against independent opponents with arbitrary deterministic eventual monitoring. It does not assert a saddle point against a team. Theorem~\ref{th:rollingtail} and Corollary~\ref{cor:osc} give equilibrium results with additional restrictions on payoffs and releases. Proposition~\ref{prop:reset} gives a separate sufficient condition on continuation probabilities, for games in which the number of sequences of action profiles on the dates concerned is bounded.
+\item Theorem~\ref{joint} gives joint payoff guarantees against the minmax benchmarks for every finite prescribed prefix length. The benchmarks need not be actual best-response payoffs, as the example after Corollary~\ref{sum} shows. Continuity of the best-response values on full-support profiles suffices to bridge that difference.
+\end{itemize}
+
+\paragraph{Two obstructions to direct reductions.}
+A single minimizer representing two opponents could choose a fair common bit and have both output it. At a first simultaneous move with no past signals, independent opponents with fair marginals agree with probability $1/2$, not one. This invalidates the interpretation of a convex mixture of team plans as independent play. Furthermore, declaring a contingent strategy publicly can make a change of plan punishable even when the realized action is unchanged. For example, there is no detectable change of play when only the action at an unreached cell changes. Public declarations therefore cannot simply be added to the model.
+
+The public-tree statement of \citet{yin} allows a finite action universe and observed action profiles. The stated guarantee in \citet{schiffner} concerns publicly observed finite stochastic games under long finite averages and small discount parameters. \citet{arieli} study stochastic monitoring and winning events. None of these statements is used as a general-sum equilibrium result under the private partitions here.
+
+Proposition~\ref{prop:binary} reduces the remaining question to finite-range Borel payoffs and binary actions. Under eventual perfect monitoring the arguments leave open the unrestricted multiplayer assertion, including the case of two unrelated discontinuous payoffs. For example, the indicator that some action is ever one can have oscillation one in Corollary~\ref{cor:osc} at every $T$, by comparing the all-zero record with a single sufficiently late one. This illustrates a limit of that sufficient condition. It provides no example of nonexistence.
+
+\paragraph{What the proofs use.}
+Table~\ref{tab:dep} lists the inputs of the proofs and the step that each of them supports.
+
+\begin{table}[ht]
+\centering
+\caption{Dependencies of the two proofs and of Theorem~\ref{event}.}\label{tab:dep}
+\smallskip
+\begin{tabular}{>{\raggedright\arraybackslash}p{.31\linewidth}>{\raggedright\arraybackslash}p{.57\linewidth}}
+\toprule
+Input & Role in the proofs \\
+\midrule
+Uniform finite revelation and recall & Implementation of the declared tables and the unique continuous projection (Section~\ref{decl}); in the second proof, the cuts between blocks (Section~\ref{sec:blocks}) \\
+Borel determinacy & Pure strategies in the sequential game (Lemma~\ref{pure}); in the second proof, determinacy of the game with tests and scores (Section~\ref{sec:aux}) \\
+Law under fixed tables, initial rows fixed as singletons & Continuous pure security responses (Lemma~\ref{response}) with the benchmark for an arbitrary fixed finite prefix \\
+Continuous randomized rounding and full-support mixed plans & Continuous behavioral response maps with the same Borel law; finite-dimensional fixed points yield Theorem~\ref{joint} \\
+Block likelihoods and separation & Upper and lower bounds of the second proof by signed scores: Lemmas~\ref{lem:weak}, \ref{lem:cap} and~\ref{lem:sep}, posterior weights, convergence \\
+Stopped submartingales and compact projection & Inner and outer regularity in Theorem~\ref{event}, including fixed initial restrictions \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this text was carried out by the author with the use of three AI systems,
+\mbox{Astra~6.3} (OpenAI), and \mbox{Claude Fable~5.2} and \mbox{Claude Opus~5.6} (Anthropic), along with his own AI modeling tool,
+Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under
+the author's direction and step-by-step guidance. The author chose the problem, directed the work at each
+stage, decided which results to pursue and set the standards of verification. Under that direction the
+results, their proofs, the programs and the first version of the text were obtained with Astra. Separate checks were then made with
+\mbox{Claude Fable~5.2} and \mbox{Claude Opus~5.6}. The mathematical text was read completely in six parts, each by one reader, as a referee would read it. No statement of the main theorem or of the two proofs was found to be false. One proposition, the sufficient condition on continuation probabilities (Proposition~\ref{prop:reset}), was false as first written for action sets that grow with the date; it is stated here with the bound that repairs it. The readings also led to exact definitions of monitoring, recall and delay, to arguments written out in full (the value identity in the proof of Lemma~\ref{response} and the choice of the answers in Section~\ref{sec:lower}), and to the exact scope of the second proof. The passages on uniform revelation, the projection, the equality of the laws and the telescoping were then rewritten for several players and read once more. The programs were read and run again and reproduced the stored output. They check finite cases only. There is no formal proof verification.
+The author has read the statements of the results and followed the overall structure of the proofs, but
+has not checked every argument line by line. The author is responsible for the content and for any errors. The results have not yet been peer
+reviewed.\par}
+
+\textbf{Status of the claims:} Proved in the text: Theorems~\ref{main}, \ref{joint}, \ref{th:main}, \ref{event} and~\ref{th:rollingtail}, Lemmas~\ref{pure}, \ref{response}, \ref{lem:recall}, \ref{lem:weak}, \ref{lem:avoid}, \ref{lem:cap} and~\ref{lem:sep}, Corollaries~\ref{cor:delay}, \ref{continuous}, \ref{sum}, \ref{cor:intersectmulti} and~\ref{cor:osc}, and Propositions~\ref{prop:reset} (with its bound on the number of sequences of action profiles) and~\ref{prop:binary}. The examples in the unnumbered paragraphs are proved where they stand. Quoted from earlier work and not proved here: the determinacy of Borel games with perfect information, for countable sets of moves \citep{martin1975} and for arbitrary sets of moves \citep[Theorem~2.1.9]{martin}, and standard results, among them Brouwer's fixed point theorem, finite minimax and separation theorems, and martingale convergence. No statement rests on a computation, and no proof has been formally verified. Open: the existence of approximate Nash equilibria with several players and arbitrary bounded Borel payoffs under eventual perfect monitoring; for perfect monitoring, \citet{yin}, a preprint, states a general existence result, which we have not checked. Not treated here: eventual monitoring of the outcome alone, general stochastic eventual perfect monitoring, and unbounded payoffs.
+
+\textbf{Earlier work:} The model, the notion of eventual perfect monitoring, the theorem for Borel winning sets, the use of an auxiliary stochastic game with perfect information, the finite grids of mixed actions, the coupling estimate and the question for general payoffs are due to \citet{shmaya}, who also notes that upper semicontinuous approximation does not suffice for general payoffs. In his auxiliary game both players announce mixtures from finite grids and Chance draws the actions; here only the opponents of one player declare, that player moves, and Chance announces its information cell. \citet{arieli} treat winning sets under stochastic monitoring and state in their Remark~2.17 that the case of general bounded Borel payoffs is unknown. \citet{solan} treats the model in Chapter~7 and states the question for bounded Borel payoffs as still open in Section~7.5. The lemma on sequential games is known for Borel winning sets (\citealp[Theorem~2.4]{ummels}, crediting \citealp{martin1998}, and \citealp{maitra}); for bounded Borel payoffs the existence of the value is due to \citet{maitra}. For perfect monitoring, the regularity of minmax probabilities and the result on intersecting events are Theorems~3.1 and~4.1 of \citet{reg}, who credit the two-player case of the regularity result to \citet{martin1998} and \citet{maitra}. For perfect monitoring, the result on tail payoffs and the outline of its proof are due to \citet{pnas} and \citet{reg}; see also \citet{fleschsolan}.
+What this paper adds: the theorem for bounded Borel payoffs under eventual perfect monitoring, with two proofs; the theorem on continuous responses; the carrying over of the regularity and intersection results to eventual perfect monitoring, and of the tail result to predetermined delayed releases; and the corollary on a continuous sum or one discontinuous payoff.
+The following were read: \citet{shmaya} in the arXiv version~2; \citet{arieli} in the author manuscript; Chapter~7 of \citet{solan} in the author's preprint of September 2025; \citet{reg} in the arXiv version; and the stated theorems of \citet{ummels}, of \citet{gimbert} and of \citet{martin}, the first two in the arXiv versions. \citet{chatterjee} was consulted in the arXiv version, and \citet{pnas} and \citet{fleschsolan} through their arXiv records. \citet{unbounded} was seen through its abstract, \citet{yin} through its abstract and the statement of its main theorem, and \citet{schiffner} through the description in its repository. Known only through bibliographic records, abstracts or other works are \citet{levy}, \citet{martin1975}, \citet{martin1998}, \citet{maitra}, \citet{kuhn} and \citet{aumann}.
+
+{\sloppy\textbf{Programs and saved outputs:} Five small programs in Python~3 are in the folder \prog{replication} of the repository named on the first page. They use the standard library and exact fractions only. The command \texttt{python3 -I replication/run\_all.py}, run from the repository root, runs them all and compares the result with the saved output \prog{replication/expected_output.txt}. All of them treat small finite examples. \prog{declaration_game_law.py} compares the law of play in the original game and in the declaration game (equation~\eqref{jointlaw}) for one fixed pair of strategies and each choice of the declaring player. \prog{continuous_rounding.py} checks the rounding, the coupling and the behavioral ratios in the proof of Theorem~\ref{joint} on a game with four moves. \prog{block_score_identities.py} checks the identity~\eqref{eq:ret} in one example, components of the proof of Lemma~\ref{lem:weak} on one tree, and the one-block identities of the two examples with a fixed lag in Section~\ref{sec:zerosum}; it also contains a numerical illustration of the separation step that is not a step of the proof. \prog{equilibrium_examples.py} checks the arithmetic of the examples in Sections~\ref{sec:conseq} and~\ref{sec:rollingtail}. \prog{binary_encoding.py} illustrates the correction of invalid words in the proof of Proposition~\ref{prop:binary}; the two bounds that it checks exceed one there and hold trivially. These finite checks prove nothing about the infinite games. The proofs establish the results; the programs check finite instances.\par}
+
+\begin{thebibliography}{99}\small
+\setlength{\itemsep}{3pt}
+
+\bibitem[Arieli and Levy(2015)]{arieli}
+Arieli, I., and Y. J. Levy. 2015. ``Determinacy of Games with Stochastic Eventual Perfect Monitoring.''
+\emph{Games Econ. Behav.} 91: 166--185. \href{https://doi.org/10.1016/j.geb.2015.04.003}{doi:10.1016/j.geb.2015.04.003}.
+Author manuscript: \url{https://eprints.gla.ac.uk/129889/1/129889.pdf}.
+
+\bibitem[Ashkenazi-Golan et~al.(2022)]{pnas}
+Ashkenazi-Golan, G., J. Flesch, A. Predtetchinski, and E. Solan. 2022. ``Existence of Equilibria in Repeated Games with
+Long-Run Payoffs.'' \emph{PNAS} 119. \href{https://doi.org/10.1073/pnas.2105867119}{doi:10.1073/pnas.2105867119}.
+\href{https://arxiv.org/abs/2106.03975}{\mbox{arXiv:2106.03975}}.
+
+\bibitem[Ashkenazi-Golan et~al.(2025)]{reg}
+Ashkenazi-Golan, G., J. Flesch, A. Predtetchinski, and E. Solan. 2025. ``Regularity of the Minmax Value and Equilibria in
+Multiplayer Blackwell Games.'' \emph{Israel J. Math.} 266: 25--67. \href{https://doi.org/10.1007/s11856-024-2679-9}{doi:10.1007/s11856-024-2679-9}. \href{https://arxiv.org/abs/2201.05148}{\mbox{arXiv:2201.05148}}.
+
+\bibitem[Ashkenazi-Golan et~al.(2026)]{unbounded}
+Ashkenazi-Golan, G., J. Flesch, A. Predtetchinski, E. Solan, and O. N. Solan. 2026. ``Determinacy for Blackwell Games
+with Unbounded Payoff Functions.'' Preprint, 16 December 2026. \href{https://arxiv.org/abs/2612.26434}{\mbox{arXiv:2612.26434}}.
+
+\bibitem[Aumann(1964)]{aumann}
+Aumann, R. J. 1964. ``Mixed and Behavior Strategies in Infinite Extensive Games.'' In \emph{Advances in Game Theory}, Annals of Mathematics Studies 52, 627--650. Princeton University Press.
+
+\bibitem[Chatterjee and Lurie(2026)]{chatterjee}
+Chatterjee, K., and D. Lurie. 2026. ``$\varepsilon$-Consistent Nash Equilibria in Weakly Communicating Multiplayer Partially Observable Stochastic Games with Borel Payoffs.'' Preprint, 21 December 2026. \href{https://arxiv.org/abs/2612.34725}{\mbox{arXiv:2612.34725}}.
+
+\bibitem[Flesch and Solan(2025)]{fleschsolan}
+Flesch, J., and E. Solan. 2025. ``Repeated Games with Tail-Measurable Payoffs.'' In \emph{Matching, Dynamics and Games for the Allocation of Resources}, Monographs in Mathematical Economics,
+137--151. Springer. \href{https://doi.org/10.1007/978-981-96-6661-4_7}{doi:10.1007/978-981-96-6661-4\_7}. \href{https://arxiv.org/abs/2205.12164}{\mbox{arXiv:2205.12164}}.
+
+\bibitem[Gimbert et~al.(2016)]{gimbert}
+Gimbert, H., J. Renault, S. Sorin, X. Venel, and W. Zielonka. 2016. ``On Values of Repeated Games with Signals.''
+\emph{Ann. Appl. Probab.} 26: 402--424. \href{https://arxiv.org/abs/1406.4248}{\mbox{arXiv:1406.4248}}.
+
+\bibitem[Kuhn(1953)]{kuhn}
+Kuhn, H. W. 1953. ``Extensive Games and the Problem of Information.'' In \emph{Contributions to the Theory of Games}, Volume II, Annals of Mathematics Studies 28, 193--216. Princeton University Press.
+
+\bibitem[Levy(2012)]{levy}
+Levy, Y. J. 2012. ``Stochastic Games with Information Lag.'' \emph{Games Econ. Behav.} 74 (1): 243--256.
+\href{https://doi.org/10.1016/j.geb.2011.05.011}{doi:10.1016/j.geb.2011.05.011}.
+
+\bibitem[Maitra and Sudderth(1998)]{maitra}
+Maitra, A., and W. Sudderth. 1998. ``Finitely Additive Stochastic Games with Borel Measurable Payoffs.''
+\emph{Int. J. Game Theory} 27: 257--267.
+
+\bibitem[Martin(1975)]{martin1975}
+Martin, D. A. 1975. ``Borel Determinacy.'' \emph{Ann. of Math.} 102: 363--371.
+
+\bibitem[Martin(1998)]{martin1998}
+Martin, D. A. 1998. ``The Determinacy of Blackwell Games.'' \emph{J. Symbolic Logic} 63: 1565--1581.
+
+\bibitem[Martin(2018)]{martin}
+Martin, D. A. 2018. \emph{Determinacy of Infinitely Long Games}. Book manuscript, draft of September 2018.
+\href{https://www.math.ucla.edu/~dam/booketc/D.A._Martin,_Determinacy_of_Infinitely_Long_Games.pdf}{www.math.ucla.edu/\~{}dam/booketc}.
+
+\bibitem[Schiffner(2026)]{schiffner}
+Schiffner, Y. O. 2026. ``Uniform Equilibrium in Finite Stochastic Games.'' SSRN, first version 12 December 2026.
+\href{https://doi.org/10.2139/ssrn.7816902}{doi:10.2139/ssrn.7816902}. Lean formalization: \url{https://github.com/yannikoleschiffner-afk/uniform-equilibrium-lean}.
+
+\bibitem[Shmaya(2011)]{shmaya}
+Shmaya, E. 2011. ``The Determinacy of Infinite Games with Eventual Perfect Monitoring.'' \emph{Proc. Amer. Math. Soc.}
+139: 3665--3678. \href{https://arxiv.org/abs/0902.2254v2}{\mbox{arXiv:0902.2254v2}}.
+
+\bibitem[Solan(2025)]{solan}
+Solan, E. 2025. \emph{Borel Games}. CRC Press. \href{https://doi.org/10.1201/9781003582106}{doi:10.1201/9781003582106}.
+
+\bibitem[Ummels and Wojtczak(2011)]{ummels}
+Ummels, M., and D. Wojtczak. 2011. ``The Complexity of Nash Equilibria in Stochastic Multiplayer Games.''
+\href{https://arxiv.org/abs/1109.4017}{\mbox{arXiv:1109.4017}}.
+
+\bibitem[Yin(2026)]{yin}
+Yin, Z. 2026. ``Approximate Equilibria in Multiplayer Blackwell Games.'' 24 December 2026. \href{https://arxiv.org/abs/2612.40161}{\mbox{arXiv:2612.40161}}.
+Also Zenodo record 25572432: \url{https://zenodo.org/records/25572432}.
+
+\end{thebibliography}
+
+\end{document}

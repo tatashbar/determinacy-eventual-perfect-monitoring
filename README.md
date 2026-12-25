@@ -2,7 +2,7 @@
 
 Tohid Atashbar. Version 1.0, 25 December 2026. Not yet peer reviewed.
 
-DOI: to be added after the first release
+DOI (all versions): [10.5281/zenodo.25620804](https://doi.org/10.5281/zenodo.25620804). Version 1.0: [10.5281/zenodo.25620805](https://doi.org/10.5281/zenodo.25620805).
 
 We study infinite games with finite action sets and perfect recall in which the players observe earlier moves only in part, through deterministic partitions, but each player's information eventually distinguishes any two different plays (eventual perfect monitoring). Shmaya (2011) proved that such a two-player zero-sum game has a value when the payoff is the indicator of a Borel set, and asked (Section 6, second question) whether the same holds for general payoffs. We prove that it does, for every bounded Borel payoff, and give two independent proofs. The first proves a stronger statement for finitely many players: continuous maps from the opponents' behavioral strategies to a player's own strategies secure, up to any error, the infimum of the best-response payoff over all opponents' strategies with the same initial part. The second uses blocks of moves, signed scores, finite-dimensional separation and a martingale-transform estimate. For several players we prove inner and outer regularity of minmax probabilities of Borel events, which extends a theorem of Ashkenazi-Golan, Flesch, Predtetchinski and Solan (2025) from perfect monitoring. We also prove that approximate Nash equilibria exist when all payoffs but one are continuous, when two payoffs have a continuous sum and the others are continuous, for Borel tail payoffs when actions are released separately on a predetermined schedule, and under a condition on continuation probabilities for bounded action sets; and we reduce the general existence question to binary actions and payoffs with finitely many values. Under eventual perfect monitoring this question remains open for several players.
 
@@ -42,4 +42,4 @@ Text and saved output: CC BY 4.0. Programs: MIT. See `LICENSE`.
 
 ## How to cite
 
-Atashbar, T. (2026). *Infinite Games with Eventual Perfect Monitoring Have a Value for Every Bounded Borel Payoff: Two Independent Proofs and Results for Several Players.* Version 1.0, 25 December 2026. https://github.com/tatashbar/determinacy-eventual-perfect-monitoring. See `CITATION.cff`.
+Atashbar, T. (2026). *Infinite Games with Eventual Perfect Monitoring Have a Value for Every Bounded Borel Payoff: Two Independent Proofs and Results for Several Players.* Version 1.0, 25 December 2026. https://doi.org/10.5281/zenodo.25620804 (all versions); https://github.com/tatashbar/determinacy-eventual-perfect-monitoring. See `CITATION.cff`.
